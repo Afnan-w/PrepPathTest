@@ -27,13 +27,19 @@ The repository is `https://github.com/Afnan-w/preppath`. Commit and push from th
 ## 3. Supabase (database, auth, storage, edge functions)
 
 1. Create a free project at supabase.com.
-2. SQL Editor → paste and run `supabase/migrations/0001_init.sql`.
-3. Authentication → Providers:
-   - Enable **Email**.
-   - Enable **Google** and add `https://preppathtest.pages.dev` (and your custom domain) to allowed redirect URLs.
-   - Set Site URL to your Cloudflare Pages URL.
-4. Storage → create a bucket named `audio` (private) if you want admin-uploaded listening audio.
-5. Install the Supabase CLI locally, then:
+2. SQL Editor → **New query** → paste the entire contents of `supabase/migrations/0001_init.sql` → **Run**.
+   - This creates `profiles`, `test_attempts`, `mistakes`, `flashcards`, and the other tables, plus Row Level Security policies so users can only read/write their own rows.
+   - It is safe to run again: tables use `if not exists` and the policies are dropped before being recreated.
+   - Confirm it worked in **Table Editor** — you should see `profiles` and `test_attempts`.
+3. Authentication → URL Configuration:
+   - Site URL: `https://preppathtest.pages.dev`.
+   - Redirect URLs: add **both** `https://preppathtest.pages.dev` and `https://preppathtest.pages.dev/**`.
+   - For local development also add `http://localhost:5173` and `http://localhost:5173/**`. The `/**` form covers OAuth callbacks and any nested route; the plain URL is useful too, so keep both.
+4. Authentication → Providers:
+   - Enable **Email**. With **Confirm email** off, signup signs the user in immediately. With it on, the signup screen shows a “check your email” message.
+   - Enable **Google** only after adding the callback URL Supabase shows into Google Cloud Console. Supabase stores the Google client secret; never put it in this repo.
+5. Storage → create a bucket named `audio` (private) if you want admin-uploaded listening audio.
+6. Install the Supabase CLI locally, then:
 
 ```bash
 supabase login
@@ -43,7 +49,7 @@ supabase functions deploy process-ai-jobs
 supabase functions deploy admin-action
 ```
 
-6. Put secrets on Supabase (never in the frontend):
+7. Put secrets on Supabase (never in the frontend):
 
 ```bash
 supabase secrets set AI_PROVIDER=gemini

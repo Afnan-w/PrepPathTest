@@ -267,6 +267,32 @@ alter table public.lessons enable row level security;
 alter table public.content_drafts enable row level security;
 alter table public.ai_cache enable row level security;
 
+-- Safe to re-run: remove old policies before recreating them.
+drop policy if exists "own profile" on public.profiles;
+drop policy if exists "own attempts" on public.test_attempts;
+drop policy if exists "own answers" on public.attempt_answers;
+drop policy if exists "own writing" on public.writing_submissions;
+drop policy if exists "own speaking" on public.speaking_submissions;
+drop policy if exists "own feedback" on public.feedback_reports;
+drop policy if exists "own plans" on public.study_plans;
+drop policy if exists "own tasks" on public.plan_tasks;
+drop policy if exists "own mistakes" on public.mistakes;
+drop policy if exists "own flashcards" on public.flashcards;
+drop policy if exists "own ai usage" on public.ai_usage;
+drop policy if exists "own ai jobs" on public.ai_jobs;
+drop policy if exists "roles readable by owner or admin" on public.user_roles;
+drop policy if exists "content readable by authenticated" on public.passages;
+drop policy if exists "questions readable by authenticated" on public.questions;
+drop policy if exists "tests readable by authenticated" on public.tests;
+drop policy if exists "lessons readable by authenticated" on public.lessons;
+drop policy if exists "drafts readable by admin" on public.content_drafts;
+drop policy if exists "admin writes roles" on public.user_roles;
+drop policy if exists "admin writes passages" on public.passages;
+drop policy if exists "admin writes questions" on public.questions;
+drop policy if exists "admin writes tests" on public.tests;
+drop policy if exists "admin writes lessons" on public.lessons;
+drop policy if exists "admin writes drafts" on public.content_drafts;
+
 create policy "own profile" on public.profiles for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
 create policy "own attempts" on public.test_attempts for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
 create policy "own answers" on public.attempt_answers for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);

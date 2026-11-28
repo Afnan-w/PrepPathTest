@@ -11,15 +11,25 @@ export default function Auth() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError(null);
+    setNotice(null);
     try {
-      if (mode === 'in') await signIn(email, password);
-      else await signUp(email, password);
+      if (mode === 'in') {
+        await signIn(email, password);
+        navigate('/onboarding');
+        return;
+      }
+      const needsConfirmation = await signUp(email, password);
+      if (needsConfirmation) {
+        setNotice(`Check ${email} for a confirmation link, then sign in.`);
+        return;
+      }
       navigate('/onboarding');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed');
@@ -64,6 +74,7 @@ export default function Auth() {
             />
           </label>
           {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+          {notice && <p className="text-sm text-emerald-700 dark:text-emerald-300" role="status">{notice}</p>}
           <Button type="submit" className="w-full" disabled={busy}>
             {busy ? 'Please wait…' : mode === 'in' ? 'Sign in' : 'Create account'}
           </Button>

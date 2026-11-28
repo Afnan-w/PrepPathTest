@@ -10,17 +10,24 @@ import {
 } from 'react';
 import type { AuthUser } from '../../lib/types';
 import { supabase } from '../../lib/supabase/client';
+import { claimGuestProgress, pullRemote } from '../../lib/db/remote';
+import { appConfig } from '../../config/app.config';
 import { uid } from '../../lib/utils';
 
 interface AuthValue {
   user: AuthUser | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string) => Promise<void>;
+  /** Returns true when Supabase requires the user to confirm their email first. */
+  signUp: (email: string, password: string) => Promise<boolean>;
   signInWithGoogle: () => Promise<void>;
   continueAsGuest: () => void;
-  claimGuest: () => Promise<void>;
   signOut: () => Promise<void>;
+}
+
+interface SessionUser {
+  id: string;
+  email?: string | null;
 }
 
 const AuthContext = createContext<AuthValue | null>(null);
@@ -37,9 +44,42 @@ function readLocalUser(): AuthUser | null {
   }
 }
 
+function readGuestId(): string | null {
+  const local = readLocalUser();
+  return local?.isGuest ? local.id : null;
+}
+
+function sessionUserToAuthUser(user: SessionUser): AuthUser {
+  return { id: user.id, email: user.email ?? null, isGuest: false };
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const persistLocal = useCallback((next: AuthUser | null) => {
+    setUser(next);
+    localStorage.setItem('preppath-local-user', JSON.stringify(next));
+    if (next) localStorage.setItem(localUserKey, next.id);
+    else localStorage.removeItem(localUserKey);
+  }, []);
+
+  const adoptGuest = useCallback(
+    async (guestId: string | null, account: SessionUser) => {
+      if (!guestId || guestId === account.id) {
+        persistLocal(sessionUserToAuthUser(account));
+        return;
+      }
+      try {
+        await claimGuestProgress(guestId, account.id);
+        await pullRemote(account.id);
+      } catch (error) {
+        console.warn(`[${appConfig.name}] account sync failed`, error);
+      }
+      persistLocal(sessionUserToAuthUser(account));
+    },
+    [persistLocal],
+  );
 
   useEffect(() => {
     let active = true;
@@ -50,37 +90,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
       const { data } = await supabase.auth.getSession();
-      if (active) {
-        setUser(
-          data.session?.user
-            ? { id: data.session.user.id, email: data.session.user.email ?? null, isGuest: false }
-            : readLocalUser(),
-        );
-      }
+      const guestId = readGuestId();
+      const account = data.session?.user;
+      if (!active) return;
+      if (account) void adoptGuest(guestId, account);
+      else setUser(readLocalUser());
       setLoading(false);
     }
     void init();
+
     const { data: sub } = supabase
       ? supabase.auth.onAuthStateChange((_event, session) => {
-          setUser(
-            session?.user
-              ? { id: session.user.id, email: session.user.email ?? null, isGuest: false }
-              : readLocalUser(),
-          );
+          const account = session?.user;
+          if (account) {
+            void adoptGuest(readGuestId(), account);
+            setUser(sessionUserToAuthUser(account));
+          } else {
+            setUser(readLocalUser());
+          }
         })
       : { data: { subscription: { unsubscribe: () => undefined } } };
     return () => {
       active = false;
       sub.subscription.unsubscribe();
     };
-  }, []);
-
-  const persistLocal = useCallback((next: AuthUser | null) => {
-    setUser(next);
-    localStorage.setItem('preppath-local-user', JSON.stringify(next));
-    if (next) localStorage.setItem(localUserKey, next.id);
-    else localStorage.removeItem(localUserKey);
-  }, []);
+  }, [adoptGuest]);
 
   const signIn = useCallback(
     async (email: string, password: string) => {
@@ -95,13 +129,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signUp = useCallback(
-    async (email: string, password: string) => {
+    async (email: string, password: string): Promise<boolean> => {
       if (!supabase) {
         persistLocal({ id: uid('user'), email, isGuest: false });
-        return;
+        return false;
       }
-      const { error } = await supabase.auth.signUp({ email, password });
+      const { data, error } = await supabase.auth.signUp({ email, password });
       if (error) throw new Error(error.message);
+      return !data.session;
     },
     [persistLocal],
   );
@@ -119,14 +154,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [persistLocal]);
 
   const continueAsGuest = useCallback(() => {
+    if (supabase) void supabase.auth.signOut();
     persistLocal({ id: `guest_${uid('user')}`, email: null, isGuest: true });
-  }, [persistLocal]);
-
-  const claimGuest = useCallback(async () => {
-    // Local rows are already keyed by the guest id; signing in copies them via repo mirrors.
-    if (!supabase) {
-      persistLocal({ id: uid('user'), email: 'demo@preppath.local', isGuest: false });
-    }
   }, [persistLocal]);
 
   const signOut = useCallback(async () => {
@@ -135,8 +164,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [persistLocal]);
 
   const value = useMemo(
-    () => ({ user, loading, signIn, signUp, signInWithGoogle, continueAsGuest, claimGuest, signOut }),
-    [user, loading, signIn, signUp, signInWithGoogle, continueAsGuest, claimGuest, signOut],
+    () => ({ user, loading, signIn, signUp, signInWithGoogle, continueAsGuest, signOut }),
+    [user, loading, signIn, signUp, signInWithGoogle, continueAsGuest, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

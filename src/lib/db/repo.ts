@@ -1,5 +1,17 @@
 import { db } from './local';
-import { supabase } from '../supabase/client';
+import {
+  attemptToRemote,
+  feedbackToRemote,
+  flashcardToRemote,
+  mistakeToRemote,
+  mirror,
+  planToRemote,
+  profileToRemote,
+  removeRemote,
+  speakingToRemote,
+  taskToRemote,
+  writingToRemote,
+} from './remote';
 import { appConfig } from '../../config/app.config';
 import { uid } from '../utils';
 import type {
@@ -15,17 +27,10 @@ import type {
 } from '../types';
 
 /** Local-first repository. If Supabase is configured, writes are mirrored best-effort. */
-function mirror(table: string, row: object) {
-  if (!supabase) return;
-  void supabase.from(table).upsert(row).then(({ error }) => {
-    if (error) console.warn(`[${appConfig.name}] mirror to ${table} failed`, error.message);
-  });
-}
-
 export const repo = {
   async saveAttempt(attempt: TestAttempt) {
     await db.attempts.put(attempt);
-    mirror('test_attempts', { ...attempt, answers: attempt.answers });
+    void mirror('test_attempts', attemptToRemote(attempt));
   },
   getAttempt(id: string) {
     return db.attempts.get(id);
@@ -39,11 +44,12 @@ export const repo = {
   },
   async deleteAttempt(id: string) {
     await db.attempts.delete(id);
+    void removeRemote('test_attempts', id);
   },
 
   async saveProfile(profile: Profile) {
     await db.profiles.put(profile);
-    mirror('profiles', profile);
+    void mirror('profiles', profileToRemote(profile));
   },
   getProfile(userId: string) {
     return db.profiles.get(userId);
@@ -51,7 +57,7 @@ export const repo = {
 
   async addMistakes(mistakes: Mistake[]) {
     await db.mistakes.bulkPut(mistakes);
-    mistakes.forEach((m) => mirror('mistakes', m));
+    mistakes.forEach((m) => void mirror('mistakes', mistakeToRemote(m)));
   },
   listMistakes(userId: string | null) {
     return db.mistakes
@@ -60,27 +66,33 @@ export const repo = {
       .sortBy('createdAt');
   },
   async markMistakeReviewed(id: string) {
-    await db.mistakes.update(id, { reviewed: true });
+    const mistake = await db.mistakes.get(id);
+    if (!mistake) return;
+    const next = { ...mistake, reviewed: true };
+    await db.mistakes.put(next);
+    void mirror('mistakes', mistakeToRemote(next));
   },
 
   async saveFlashcards(cards: Flashcard[]) {
     await db.flashcards.bulkPut(cards);
+    cards.forEach((card) => void mirror('flashcards', flashcardToRemote(card)));
   },
   listFlashcards(userId: string | null) {
     return db.flashcards.filter((c) => (userId ? c.userId === userId : c.userId === null)).toArray();
   },
   async updateFlashcard(card: Flashcard) {
     await db.flashcards.put(card);
-    mirror('flashcards', card);
+    void mirror('flashcards', flashcardToRemote(card));
   },
   async deleteFlashcard(id: string) {
     await db.flashcards.delete(id);
+    void removeRemote('flashcards', id);
   },
 
   async savePlan(plan: StudyPlan) {
     await db.plans.put(plan);
-    mirror('study_plans', { ...plan, tasks: undefined });
-    for (const task of plan.tasks) mirror('plan_tasks', task);
+    void mirror('study_plans', planToRemote(plan));
+    for (const task of plan.tasks) void mirror('plan_tasks', taskToRemote(task, plan.userId));
   },
   getPlan(userId: string | null) {
     return db.plans
@@ -90,15 +102,15 @@ export const repo = {
 
   async saveWriting(submission: WritingSubmission) {
     await db.writing.put(submission);
-    mirror('writing_submissions', submission);
+    void mirror('writing_submissions', writingToRemote(submission));
   },
   async saveSpeaking(submission: SpeakingSubmission) {
     await db.speaking.put(submission);
-    mirror('speaking_submissions', submission);
+    void mirror('speaking_submissions', speakingToRemote(submission));
   },
   async saveFeedback(report: FeedbackReport) {
     await db.feedback.put(report);
-    mirror('feedback_reports', report);
+    void mirror('feedback_reports', feedbackToRemote(report));
   },
   listFeedback(userId: string | null) {
     return db.feedback
