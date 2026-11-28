@@ -18,7 +18,7 @@ import type {
 function mirror(table: string, row: object) {
   if (!supabase) return;
   void supabase.from(table).upsert(row).then(({ error }) => {
-    if (error) console.warn(`[PrepPath] mirror to ${table} failed`, error.message);
+    if (error) console.warn(`[${appConfig.name}] mirror to ${table} failed`, error.message);
   });
 }
 

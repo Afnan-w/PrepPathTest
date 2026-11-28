@@ -1,6 +1,6 @@
 {
-  "app": { "name": "PrepPath", "tagline": "বুদ্ধিমানভাবে অনুশীলন করুন। উচ্চতর স্কোর অর্জন করুন।" },
+  "app": { "name": "{{appName}}", "tagline": "বুদ্ধিমানভাবে অনুশীলন করুন। উচ্চতর স্কোর অর্জন করুন।" },
   "nav": { "dashboard": "ড্যাশবোর্ড", "tests": "মক টেস্ট", "trainer": "প্রশিক্ষক", "notebook": "নোটবুক", "writing": "লেখা", "speaking": "কথা বলা", "tutor": "শিক্ষককে জিজ্ঞাসা করুন", "admin": "অ্যাডমিন" },
   "common": { "start": "শুরু করুন", "continue": "চালিয়ে যান", "save": "সংরক্ষণ", "cancel": "বাতিল", "loading": "লোড হচ্ছে…", "minutes": "মিনিট", "estimate": "অনুমান", "aiNotice": "এআই ভুল হতে পারে।" },
-  "disclaimer": "PrepPath IELTS, British Council, IDP, Cambridge, College Board বা SAT-এর সাথে সংযুক্ত নয়। স্কোর শুধু অনুমান।"
+  "disclaimer": "{{appName}} IELTS, British Council, IDP, Cambridge, College Board বা SAT-এর সাথে সংযুক্ত নয়। স্কোর শুধু অনুমান।"
 }

@@ -2,7 +2,7 @@
 
 Free tiers change. Verify current numbers in each provider's dashboard before launch. The app is designed to stay well inside them.
 
-| Service | Free allowance (approximate) | PrepPath mitigation |
+| Service | Free allowance (approximate) | PrepPathTest mitigation |
 | --- | --- | --- |
 | Cloudflare Pages | Unlimited bandwidth, ~500 builds/month | Static build only; no server cost |
 | Supabase Postgres | ~500 MB database | Local-first writes; small JSON payloads |

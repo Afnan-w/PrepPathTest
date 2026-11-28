@@ -1,17 +1,19 @@
 /**
  * SINGLE SOURCE OF TRUTH FOR THE BRAND.
- * Rename PrepPath by editing `name` (and optionally tagline) only.
- * Every UI surface, PWA manifest, document title and doc references this file.
+ * Rename the app by editing `appName` below only.
+ * UI strings, document title/meta, PWA manifest and i18n templates read from here.
  */
+const appName = 'PrepPathTest';
+
 export const appConfig = {
-  name: 'PrepPath',
+  name: appName,
   tagline: 'Practice smarter. Score higher.',
   description:
     'Free IELTS and SAT mock tests, realistic timing, and detailed AI-assisted feedback.',
   disclaimer:
-    'PrepPath is not affiliated with IELTS, the British Council, IDP, Cambridge, College Board, or the SAT. All scores shown are estimates, not official results.',
+    `${appName} is not affiliated with IELTS, the British Council, IDP, Cambridge, College Board, or the SAT. All scores shown are estimates, not official results.`,
   aiNotice: 'AI can be wrong. Always verify important feedback with official criteria.',
-  supportEmail: 'hello@preppath.example',
+  supportEmail: 'hello@preppathtest.example',
   links: {
     github: 'https://github.com/Afnan-w/preppath',
   },

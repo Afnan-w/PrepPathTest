@@ -1,8 +1,8 @@
-# PrepPath
+# PrepPathTest
 
 Free, open-source IELTS and SAT mock-test trainer with realistic timing and detailed feedback.
 
-> PrepPath is not affiliated with IELTS, the British Council, IDP, Cambridge, College Board, or the SAT. Scores are estimates. AI can be wrong.
+> PrepPathTest is not affiliated with IELTS, the British Council, IDP, Cambridge, College Board, or the SAT. Scores are estimates. AI can be wrong.
 
 ## Quick start
 
@@ -46,7 +46,7 @@ Then apply `supabase/migrations/0001_init.sql` in the Supabase SQL editor and de
 
 ## Brand config
 
-The app name lives in one file: `src/config/app.config.ts`. Change `name` there to rename PrepPath everywhere (UI, PWA manifest, docs references).
+The app name lives in one file: `src/config/app.config.ts`. Change `appName` there to rename the app everywhere (UI strings, document title/meta, i18n templates and the PWA manifest). Internal storage keys and the GitHub repository URL are intentionally unchanged.
 
 ## Content policy
 

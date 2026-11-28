@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../features/auth/AuthContext';
+import { appConfig } from '../config/app.config';
 import { Badge, Button, Card, Input, SectionHeading } from '../components/ui';
 
 export default function Auth() {
@@ -29,7 +30,7 @@ export default function Auth() {
 
   return (
     <div className="mx-auto max-w-md space-y-6">
-      <SectionHeading title="Welcome to PrepPath" subtitle="Sign in, create an account, or start as a guest." />
+      <SectionHeading title={`Welcome to ${appConfig.name}`} subtitle="Sign in, create an account, or start as a guest." />
       {user && <Badge tone="green">Signed in as {user.email ?? 'guest'}</Badge>}
       <Card className="space-y-4 p-6">
         <div className="flex gap-2" role="tablist" aria-label="Authentication mode">

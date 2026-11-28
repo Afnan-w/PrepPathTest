@@ -9,8 +9,8 @@
     "body": [
       "IELTS has Listening, Reading, Writing and Speaking. Each section receives a band from 0 to 9 in half-band steps.",
       "Academic and General Training share Listening and Speaking but differ in Reading and Writing.",
-      "The overall band is the average of the four section bands, rounded using IELTS half-band rules. PrepPath uses the same rounding logic for estimates.",
-      "Official scores are issued only by authorised IELTS test centres. PrepPath scores are practice estimates."
+      "The overall band is the average of the four section bands, rounded using IELTS half-band rules. This app uses the same rounding logic for estimates.",
+      "Official scores are issued only by authorised IELTS test centres. Scores in this app are practice estimates."
     ]
   },
   {
@@ -23,7 +23,7 @@
     "body": [
       "The Digital SAT has Reading & Writing and Math. Each section has two modules.",
       "Performance on Module 1 determines whether Module 2 is standard or challenging.",
-      "Each section is scored 200–800; the total is 400–1600. PrepPath estimates are approximate.",
+      "Each section is scored 200–800; the total is 400–1600. These estimates are approximate.",
       "You may use an approved calculator for the entire Math section."
     ]
   },
@@ -80,7 +80,7 @@
       "Note four keywords: who, when, where and what happened.",
       "Speak for close to two minutes. It is acceptable to pause briefly to think.",
       "Extend answers with a short story and a reflection rather than memorising a full text.",
-      "Use the browser speaking tool in PrepPath to practise with transcription and feedback."
+      "Use the browser speaking tool to practise with transcription and feedback."
     ]
   },
   {

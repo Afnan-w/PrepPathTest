@@ -8,6 +8,14 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    {
+      name: 'brand-html',
+      transformIndexHtml(html) {
+        return html
+          .replace('%APP_TITLE%', `${appConfig.name} — IELTS &amp; SAT mock tests`)
+          .replace('%APP_DESCRIPTION%', `${appConfig.name} — ${appConfig.description}`);
+      },
+    },
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon.svg'],

@@ -36,7 +36,7 @@ export async function askAI(request: AIRequest): Promise<AICompletion> {
 }
 
 export function systemPrompt(kind: string) {
-  return `You are PrepPath's careful exam tutor. ${appConfig.aiNotice} Respond with valid JSON only. [kind:${kind}]`;
+  return `You are ${appConfig.name}'s careful exam tutor. ${appConfig.aiNotice} Respond with valid JSON only. [kind:${kind}]`;
 }
 
 export async function processAiQueue() {

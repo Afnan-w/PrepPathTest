@@ -1,4 +1,4 @@
--- PrepPath initial schema. Safe to run in the Supabase SQL editor.
+-- PrepPathTest initial schema. Safe to run in the Supabase SQL editor.
 -- All user-owned tables use RLS so a user can only see their own rows.
 
 create extension if not exists pgcrypto;

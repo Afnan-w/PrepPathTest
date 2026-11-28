@@ -10,16 +10,17 @@ The repository is `https://github.com/Afnan-w/preppath`. Commit and push from th
 
 1. Log in to Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
 2. Select `Afnan-w/preppath`.
-3. Build settings:
+3. Name the Pages project `preppathtest` (the repository keeps its original name).
+4. Build settings:
    - Framework preset: **Vite**
    - Build command: `npm run build`
    - Build output directory: `dist`
    - Node version: `20` or newer (set `NODE_VERSION=20` if needed)
-4. Add build-time environment variables (only public values):
+5. Add build-time environment variables (only public values):
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
    - `VITE_LOCAL_DEMO=false`
-5. Deploy. Your site will be at `https://preppath.pages.dev`.
+6. Deploy. Your site will be at `https://preppathtest.pages.dev`.
 
 > If you leave Supabase variables empty, the site works as a local demo on each visitor's device.
 
@@ -29,7 +30,7 @@ The repository is `https://github.com/Afnan-w/preppath`. Commit and push from th
 2. SQL Editor → paste and run `supabase/migrations/0001_init.sql`.
 3. Authentication → Providers:
    - Enable **Email**.
-   - Enable **Google** and add `https://preppath.pages.dev` (and your custom domain) to allowed redirect URLs.
+   - Enable **Google** and add `https://preppathtest.pages.dev` (and your custom domain) to allowed redirect URLs.
    - Set Site URL to your Cloudflare Pages URL.
 4. Storage → create a bucket named `audio` (private) if you want admin-uploaded listening audio.
 5. Install the Supabase CLI locally, then:
@@ -55,6 +56,9 @@ supabase secrets set SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_KEY
 supabase secrets set SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
 supabase secrets set AI_DAILY_LIMIT=20
 supabase secrets set CRON_SECRET=some-long-random-string
+# Optional branding metadata sent to AI providers (defaults shown):
+supabase secrets set APP_NAME=PrepPathTest
+supabase secrets set PUBLIC_SITE_URL=https://preppathtest.pages.dev
 ```
 
 The Edge Function names above read these from `Deno.env`. The browser only ever sees the anon key, protected by RLS.
@@ -66,7 +70,7 @@ Long feedback jobs are stored in `ai_jobs`. Process them with `pg_cron` in Supab
 ```sql
 create extension if not exists pg_cron;
 select cron.schedule(
-  'preppath-ai-jobs',
+  'preppathtest-ai-jobs',
   '*/5 * * * *',
   $$
   select net.http_post(

@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './Layout';
 import { Spinner } from '../components/ui';
+import { appConfig } from '../config/app.config';
 
 const Landing = lazy(() => import('../pages/Landing'));
 const Help = lazy(() => import('../pages/Help'));
@@ -22,7 +23,7 @@ const NotFound = lazy(() => import('../pages/NotFound'));
 
 export function App() {
   return (
-    <Suspense fallback={<div className="p-10"><Spinner label="Loading PrepPath…" /></div>}>
+    <Suspense fallback={<div className="p-10"><Spinner label={`Loading ${appConfig.name}…`} /></div>}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Landing />} />

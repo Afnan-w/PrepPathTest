@@ -23,14 +23,16 @@ const features = [
   { icon: Calculator, title: 'Digital SAT tools', body: 'Adaptive modules, grid-ins, KaTeX math and a built-in calculator.' },
 ];
 
+const appName = appConfig.name;
+
 const faqs = [
   {
-    q: 'Is PrepPath really free?',
+    q: `Is ${appName} really free?`,
     a: 'Yes. The code is open source and the recommended stack uses free tiers. AI calls are cached, rate-limited and queued so free quotas last.',
   },
   {
     q: 'Are the scores official?',
-    a: 'No. PrepPath scores and bands are estimates for practice only. Official results come from IELTS test centres and the College Board.',
+    a: `No. ${appName} scores and bands are estimates for practice only. Official results come from IELTS test centres and the College Board.`,
   },
   {
     q: 'Where do the questions come from?',
@@ -38,7 +40,7 @@ const faqs = [
   },
   {
     q: 'Can I use it offline?',
-    a: 'Yes. PrepPath is an installable PWA. Already-loaded practice and guest progress work offline; sync resumes when you are back online.',
+    a: `Yes. ${appName} is an installable PWA. Already-loaded practice and guest progress work offline; sync resumes when you are back online.`,
   },
 ];
 
