@@ -29,7 +29,7 @@ The repository is `https://github.com/Afnan-w/PrepPathTest`. Commit and push fro
 1. Create a free project at supabase.com.
 2. SQL Editor → **New query** → paste the entire contents of `supabase/migrations/0001_init.sql` → **Run**.
    - This creates `profiles`, `test_attempts`, `mistakes`, `flashcards`, and the other tables, plus Row Level Security policies so users can only read/write their own rows.
-   - It is safe to run again: tables use `if not exists` and the policies are dropped before being recreated.
+   - It is safe to run again: tables use `if not exists` and policies are only created when missing — nothing is dropped or deleted.
    - Confirm it worked in **Table Editor** — you should see `profiles` and `test_attempts`.
 3. Authentication → URL Configuration:
    - Site URL: `https://preppathtest.pages.dev`.

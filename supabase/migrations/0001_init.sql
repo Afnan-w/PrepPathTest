@@ -1,5 +1,6 @@
 -- PrepPathTest initial schema. Safe to run in the Supabase SQL editor.
--- All user-owned tables use RLS so a user can only see their own rows.
+-- Every table gets Row Level Security enabled immediately after creation.
+-- Re-running only adds policies that are missing — nothing is dropped or deleted.
 
 create extension if not exists pgcrypto;
 
@@ -20,6 +21,7 @@ create table if not exists public.user_roles (
   role text not null default 'user',
   created_at timestamptz not null default now()
 );
+alter table public.user_roles enable row level security;
 
 create table if not exists public.profiles (
   user_id text primary key,
@@ -31,23 +33,27 @@ create table if not exists public.profiles (
   display_name text,
   updated_at timestamptz not null default now()
 );
+alter table public.profiles enable row level security;
 
 create table if not exists public.exams (
   id text primary key,
   label text not null,
   score_label text not null
 );
+alter table public.exams enable row level security;
 
 create table if not exists public.sections (
   id text primary key,
   exam_id text not null references public.exams(id),
   label text not null
 );
+alter table public.sections enable row level security;
 
 create table if not exists public.question_types (
   id text primary key,
   label text not null
 );
+alter table public.question_types enable row level security;
 
 create table if not exists public.passages (
   id text primary key,
@@ -58,6 +64,7 @@ create table if not exists public.passages (
   word_count integer not null default 0,
   created_at timestamptz not null default now()
 );
+alter table public.passages enable row level security;
 
 create table if not exists public.questions (
   id text primary key,
@@ -76,6 +83,7 @@ create table if not exists public.questions (
   status text not null default 'published',
   created_at timestamptz not null default now()
 );
+alter table public.questions enable row level security;
 
 create table if not exists public.tests (
   id text primary key,
@@ -87,6 +95,7 @@ create table if not exists public.tests (
   definition jsonb not null,
   created_at timestamptz not null default now()
 );
+alter table public.tests enable row level security;
 
 create table if not exists public.test_attempts (
   id text primary key,
@@ -100,6 +109,7 @@ create table if not exists public.test_attempts (
   status text not null default 'in-progress',
   adaptive_path jsonb not null default '[]'::jsonb
 );
+alter table public.test_attempts enable row level security;
 
 create table if not exists public.attempt_answers (
   id bigint generated always as identity primary key,
@@ -111,6 +121,7 @@ create table if not exists public.attempt_answers (
   time_sec integer not null default 0,
   user_id text not null
 );
+alter table public.attempt_answers enable row level security;
 
 create table if not exists public.writing_submissions (
   id text primary key,
@@ -121,6 +132,7 @@ create table if not exists public.writing_submissions (
   text text not null,
   created_at timestamptz not null default now()
 );
+alter table public.writing_submissions enable row level security;
 
 create table if not exists public.speaking_submissions (
   id text primary key,
@@ -131,6 +143,7 @@ create table if not exists public.speaking_submissions (
   duration_sec integer not null default 0,
   created_at timestamptz not null default now()
 );
+alter table public.speaking_submissions enable row level security;
 
 create table if not exists public.feedback_reports (
   id text primary key,
@@ -147,6 +160,7 @@ create table if not exists public.feedback_reports (
   improved_sample text,
   created_at timestamptz not null default now()
 );
+alter table public.feedback_reports enable row level security;
 
 create table if not exists public.study_plans (
   id text primary key,
@@ -155,6 +169,7 @@ create table if not exists public.study_plans (
   target_score numeric not null,
   created_at timestamptz not null default now()
 );
+alter table public.study_plans enable row level security;
 
 create table if not exists public.plan_tasks (
   id text primary key,
@@ -167,6 +182,7 @@ create table if not exists public.plan_tasks (
   completed boolean not null default false,
   question_ids jsonb not null default '[]'::jsonb
 );
+alter table public.plan_tasks enable row level security;
 
 create table if not exists public.mistakes (
   id text primary key,
@@ -176,6 +192,7 @@ create table if not exists public.mistakes (
   reviewed boolean not null default false,
   created_at timestamptz not null default now()
 );
+alter table public.mistakes enable row level security;
 
 create table if not exists public.flashcards (
   id text primary key,
@@ -188,6 +205,7 @@ create table if not exists public.flashcards (
   due_at timestamptz not null default now(),
   last_reviewed timestamptz
 );
+alter table public.flashcards enable row level security;
 
 create table if not exists public.lessons (
   id text primary key,
@@ -198,6 +216,7 @@ create table if not exists public.lessons (
   body jsonb not null,
   minutes integer not null default 5
 );
+alter table public.lessons enable row level security;
 
 create table if not exists public.content_drafts (
   id text primary key,
@@ -213,12 +232,14 @@ create table if not exists public.content_drafts (
   status text not null default 'draft',
   created_at timestamptz not null default now()
 );
+alter table public.content_drafts enable row level security;
 
 create table if not exists public.ai_cache (
   key text primary key,
   value text not null,
   created_at timestamptz not null default now()
 );
+alter table public.ai_cache enable row level security;
 
 create table if not exists public.ai_usage (
   user_id text not null,
@@ -226,6 +247,7 @@ create table if not exists public.ai_usage (
   count integer not null default 0,
   primary key (user_id, day)
 );
+alter table public.ai_usage enable row level security;
 
 create table if not exists public.ai_jobs (
   id text primary key,
@@ -237,6 +259,7 @@ create table if not exists public.ai_jobs (
   error text,
   created_at timestamptz not null default now()
 );
+alter table public.ai_jobs enable row level security;
 
 -- Indexes
 create index if not exists idx_attempts_user on public.test_attempts(user_id, started_at desc);
@@ -245,79 +268,83 @@ create index if not exists idx_flashcards_due on public.flashcards(user_id, due_
 create index if not exists idx_feedback_user on public.feedback_reports(user_id, created_at desc);
 create index if not exists idx_jobs_status on public.ai_jobs(status, created_at);
 
--- RLS
-alter table public.profiles enable row level security;
-alter table public.test_attempts enable row level security;
-alter table public.attempt_answers enable row level security;
-alter table public.writing_submissions enable row level security;
-alter table public.speaking_submissions enable row level security;
-alter table public.feedback_reports enable row level security;
-alter table public.study_plans enable row level security;
-alter table public.plan_tasks enable row level security;
-alter table public.mistakes enable row level security;
-alter table public.flashcards enable row level security;
-alter table public.ai_usage enable row level security;
-alter table public.ai_jobs enable row level security;
+-- Policies are added only when absent, so this script never removes existing rules.
+do $$
+begin
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'profiles' and policyname = 'own profile') then
+    create policy "own profile" on public.profiles for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'test_attempts' and policyname = 'own attempts') then
+    create policy "own attempts" on public.test_attempts for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'attempt_answers' and policyname = 'own answers') then
+    create policy "own answers" on public.attempt_answers for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'writing_submissions' and policyname = 'own writing') then
+    create policy "own writing" on public.writing_submissions for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'speaking_submissions' and policyname = 'own speaking') then
+    create policy "own speaking" on public.speaking_submissions for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'feedback_reports' and policyname = 'own feedback') then
+    create policy "own feedback" on public.feedback_reports for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'study_plans' and policyname = 'own plans') then
+    create policy "own plans" on public.study_plans for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'plan_tasks' and policyname = 'own tasks') then
+    create policy "own tasks" on public.plan_tasks for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'mistakes' and policyname = 'own mistakes') then
+    create policy "own mistakes" on public.mistakes for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'flashcards' and policyname = 'own flashcards') then
+    create policy "own flashcards" on public.flashcards for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'ai_usage' and policyname = 'own ai usage') then
+    create policy "own ai usage" on public.ai_usage for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'ai_jobs' and policyname = 'own ai jobs') then
+    create policy "own ai jobs" on public.ai_jobs for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
+  end if;
 
-alter table public.user_roles enable row level security;
-alter table public.passages enable row level security;
-alter table public.questions enable row level security;
-alter table public.tests enable row level security;
-alter table public.lessons enable row level security;
-alter table public.content_drafts enable row level security;
-alter table public.ai_cache enable row level security;
-
--- Safe to re-run: remove old policies before recreating them.
-drop policy if exists "own profile" on public.profiles;
-drop policy if exists "own attempts" on public.test_attempts;
-drop policy if exists "own answers" on public.attempt_answers;
-drop policy if exists "own writing" on public.writing_submissions;
-drop policy if exists "own speaking" on public.speaking_submissions;
-drop policy if exists "own feedback" on public.feedback_reports;
-drop policy if exists "own plans" on public.study_plans;
-drop policy if exists "own tasks" on public.plan_tasks;
-drop policy if exists "own mistakes" on public.mistakes;
-drop policy if exists "own flashcards" on public.flashcards;
-drop policy if exists "own ai usage" on public.ai_usage;
-drop policy if exists "own ai jobs" on public.ai_jobs;
-drop policy if exists "roles readable by owner or admin" on public.user_roles;
-drop policy if exists "content readable by authenticated" on public.passages;
-drop policy if exists "questions readable by authenticated" on public.questions;
-drop policy if exists "tests readable by authenticated" on public.tests;
-drop policy if exists "lessons readable by authenticated" on public.lessons;
-drop policy if exists "drafts readable by admin" on public.content_drafts;
-drop policy if exists "admin writes roles" on public.user_roles;
-drop policy if exists "admin writes passages" on public.passages;
-drop policy if exists "admin writes questions" on public.questions;
-drop policy if exists "admin writes tests" on public.tests;
-drop policy if exists "admin writes lessons" on public.lessons;
-drop policy if exists "admin writes drafts" on public.content_drafts;
-
-create policy "own profile" on public.profiles for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own attempts" on public.test_attempts for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own answers" on public.attempt_answers for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own writing" on public.writing_submissions for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own speaking" on public.speaking_submissions for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own feedback" on public.feedback_reports for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own plans" on public.study_plans for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own tasks" on public.plan_tasks for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own mistakes" on public.mistakes for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own flashcards" on public.flashcards for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own ai usage" on public.ai_usage for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-create policy "own ai jobs" on public.ai_jobs for all using (user_id = auth.uid()::text) with check (user_id = auth.uid()::text);
-
-create policy "roles readable by owner or admin" on public.user_roles for select using (user_id = auth.uid()::text or public.is_admin());
-create policy "content readable by authenticated" on public.passages for select to authenticated using (true);
-create policy "questions readable by authenticated" on public.questions for select to authenticated using (true);
-create policy "tests readable by authenticated" on public.tests for select to authenticated using (true);
-create policy "lessons readable by authenticated" on public.lessons for select to authenticated using (true);
-create policy "drafts readable by admin" on public.content_drafts for select using (public.is_admin());
-create policy "admin writes roles" on public.user_roles for all using (public.is_admin()) with check (public.is_admin());
-create policy "admin writes passages" on public.passages for all using (public.is_admin()) with check (public.is_admin());
-create policy "admin writes questions" on public.questions for all using (public.is_admin()) with check (public.is_admin());
-create policy "admin writes tests" on public.tests for all using (public.is_admin()) with check (public.is_admin());
-create policy "admin writes lessons" on public.lessons for all using (public.is_admin()) with check (public.is_admin());
-create policy "admin writes drafts" on public.content_drafts for all using (public.is_admin()) with check (public.is_admin());
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'user_roles' and policyname = 'roles readable by owner or admin') then
+    create policy "roles readable by owner or admin" on public.user_roles for select using (user_id = auth.uid()::text or public.is_admin());
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'passages' and policyname = 'content readable by authenticated') then
+    create policy "content readable by authenticated" on public.passages for select to authenticated using (true);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'questions' and policyname = 'questions readable by authenticated') then
+    create policy "questions readable by authenticated" on public.questions for select to authenticated using (true);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'tests' and policyname = 'tests readable by authenticated') then
+    create policy "tests readable by authenticated" on public.tests for select to authenticated using (true);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'lessons' and policyname = 'lessons readable by authenticated') then
+    create policy "lessons readable by authenticated" on public.lessons for select to authenticated using (true);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'content_drafts' and policyname = 'drafts readable by admin') then
+    create policy "drafts readable by admin" on public.content_drafts for select using (public.is_admin());
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'user_roles' and policyname = 'admin writes roles') then
+    create policy "admin writes roles" on public.user_roles for all using (public.is_admin()) with check (public.is_admin());
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'passages' and policyname = 'admin writes passages') then
+    create policy "admin writes passages" on public.passages for all using (public.is_admin()) with check (public.is_admin());
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'questions' and policyname = 'admin writes questions') then
+    create policy "admin writes questions" on public.questions for all using (public.is_admin()) with check (public.is_admin());
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'tests' and policyname = 'admin writes tests') then
+    create policy "admin writes tests" on public.tests for all using (public.is_admin()) with check (public.is_admin());
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'lessons' and policyname = 'admin writes lessons') then
+    create policy "admin writes lessons" on public.lessons for all using (public.is_admin()) with check (public.is_admin());
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'content_drafts' and policyname = 'admin writes drafts') then
+    create policy "admin writes drafts" on public.content_drafts for all using (public.is_admin()) with check (public.is_admin());
+  end if;
+end $$;
 
 -- Seed exam lookup values
 insert into public.exams (id, label, score_label) values
