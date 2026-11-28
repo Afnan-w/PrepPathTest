@@ -4,6 +4,14 @@
 
 create extension if not exists pgcrypto;
 
+create table if not exists public.user_roles (
+  user_id text primary key,
+  role text not null default 'user',
+  created_at timestamptz not null default now()
+);
+alter table public.user_roles enable row level security;
+
+-- Created after user_roles exists, otherwise SQL functions fail to parse.
 create or replace function public.is_admin()
 returns boolean
 language sql
@@ -15,13 +23,6 @@ as $$
     where user_id = auth.uid()::text and role = 'admin'
   );
 $$;
-
-create table if not exists public.user_roles (
-  user_id text primary key,
-  role text not null default 'user',
-  created_at timestamptz not null default now()
-);
-alter table public.user_roles enable row level security;
 
 create table if not exists public.profiles (
   user_id text primary key,
