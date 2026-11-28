@@ -4,13 +4,13 @@ Everything below uses free tiers. No credit card is required for Cloudflare Page
 
 ## 1. Push the code
 
-The repository is `https://github.com/Afnan-w/preppath`. Commit and push from the `preppath` folder.
+The repository is `https://github.com/Afnan-w/PrepPathTest`. Commit and push from the `preppath` folder.
 
 ## 2. Cloudflare Pages (frontend)
 
 1. Log in to Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Select `Afnan-w/preppath`.
-3. Name the Pages project `preppathtest` (the repository keeps its original name).
+2. Select `Afnan-w/PrepPathTest`.
+3. Name the Pages project `preppathtest` (a lowercase version of the repository name).
 4. Build settings:
    - Framework preset: **Vite**
    - Build command: `npm run build`

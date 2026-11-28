@@ -15,7 +15,7 @@ export const appConfig = {
   aiNotice: 'AI can be wrong. Always verify important feedback with official criteria.',
   supportEmail: 'hello@preppathtest.example',
   links: {
-    github: 'https://github.com/Afnan-w/preppath',
+    github: 'https://github.com/Afnan-w/PrepPathTest',
   },
   exams: {
     'ielts-academic': { label: 'IELTS Academic', short: 'IELTS Ac.', scoreLabel: 'Band' },
