@@ -1,0 +1,29 @@
+/**
+ * SINGLE SOURCE OF TRUTH FOR THE BRAND.
+ * Rename PrepPath by editing `name` (and optionally tagline) only.
+ * Every UI surface, PWA manifest, document title and doc references this file.
+ */
+export const appConfig = {
+  name: 'PrepPath',
+  tagline: 'Practice smarter. Score higher.',
+  description:
+    'Free IELTS and SAT mock tests, realistic timing, and detailed AI-assisted feedback.',
+  disclaimer:
+    'PrepPath is not affiliated with IELTS, the British Council, IDP, Cambridge, College Board, or the SAT. All scores shown are estimates, not official results.',
+  aiNotice: 'AI can be wrong. Always verify important feedback with official criteria.',
+  supportEmail: 'hello@preppath.example',
+  links: {
+    github: 'https://github.com/Afnan-w/preppath',
+  },
+  exams: {
+    'ielts-academic': { label: 'IELTS Academic', short: 'IELTS Ac.', scoreLabel: 'Band' },
+    'ielts-general': { label: 'IELTS General', short: 'IELTS Gen.', scoreLabel: 'Band' },
+    sat: { label: 'SAT', short: 'SAT', scoreLabel: 'Score' },
+  },
+  limits: {
+    aiCallsPerDay: 20,
+    aiCacheDays: 30,
+  },
+} as const;
+
+export type ExamId = keyof typeof appConfig.exams;

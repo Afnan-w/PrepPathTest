@@ -1,0 +1,199 @@
+[
+  {
+    "id": "ielts-listening-section",
+    "title": "IELTS Listening — Community Centre",
+    "exam": "ielts-general",
+    "mode": "section",
+    "description": "Six original listening questions with a generated script. Use headphones.",
+    "totalDurationSec": 900,
+    "sections": [
+      {
+        "id": "il-section-1",
+        "label": "Questions 1–6",
+        "section": "listening",
+        "questionIds": ["il1", "il2", "il3", "il4", "il5", "il6"],
+        "durationSec": 900,
+        "instructions": "Listen to the announcement and answer the questions. You may read the questions first."
+      }
+    ]
+  },
+  {
+    "id": "ielts-reading-section",
+    "title": "IELTS Reading — Two Passages",
+    "exam": "ielts-academic",
+    "mode": "section",
+    "description": "Twelve original questions across two passages, with a timer.",
+    "totalDurationSec": 1800,
+    "sections": [
+      {
+        "id": "ir-section-1",
+        "label": "Passage 1",
+        "section": "reading",
+        "questionIds": ["ir1", "ir2", "ir3", "ir4", "ir5", "ir6"],
+        "durationSec": 900,
+        "instructions": "Read the passage and answer questions 1–6."
+      },
+      {
+        "id": "ir-section-2",
+        "label": "Passage 2",
+        "section": "reading",
+        "questionIds": ["ir7", "ir8", "ir9", "ir10", "ir11", "ir12"],
+        "durationSec": 900,
+        "instructions": "Read the passage and answer questions 7–12."
+      }
+    ]
+  },
+  {
+    "id": "ielts-reading-drill",
+    "title": "5-Minute Reading Drill",
+    "exam": "ielts-academic",
+    "mode": "drill",
+    "description": "A short timed drill for True/False/Not Given practice.",
+    "totalDurationSec": 300,
+    "sections": [
+      {
+        "id": "ir-drill",
+        "label": "Quick drill",
+        "section": "reading",
+        "questionIds": ["ir1", "ir2", "ir7", "ir8", "ir9"],
+        "durationSec": 300
+      }
+    ]
+  },
+  {
+    "id": "sat-rw-full",
+    "title": "Digital SAT — Reading & Writing",
+    "exam": "sat",
+    "mode": "full",
+    "description": "Adaptive two-module Reading & Writing test with estimated scoring.",
+    "totalDurationSec": 1920,
+    "sections": [
+      {
+        "id": "sat-rw-m1",
+        "label": "Module 1",
+        "section": "rw",
+        "questionIds": ["rw1", "rw2", "rw3", "rw4", "rw5"],
+        "durationSec": 960,
+        "instructions": "Answer all questions in Module 1. Your performance determines Module 2."
+      }
+    ],
+    "adaptive": {
+      "firstSectionId": "sat-rw-m1",
+      "rules": [
+        { "minAccuracy": 70, "nextTestId": "sat-rw-m2-harder" },
+        { "minAccuracy": 0, "nextTestId": "sat-rw-m2-easier" }
+      ],
+      "fallbackTestId": "sat-rw-m2-easier"
+    }
+  },
+  {
+    "id": "sat-rw-m2-easier",
+    "title": "Digital SAT — RW Module 2 (Standard)",
+    "exam": "sat",
+    "mode": "section",
+    "description": "Second module assigned after a standard first-module performance.",
+    "totalDurationSec": 960,
+    "sections": [
+      {
+        "id": "sat-rw-m2e",
+        "label": "Module 2",
+        "section": "rw",
+        "questionIds": ["rw6", "rw7", "rw8", "rw10"],
+        "durationSec": 960
+      }
+    ]
+  },
+  {
+    "id": "sat-rw-m2-harder",
+    "title": "Digital SAT — RW Module 2 (Challenging)",
+    "exam": "sat",
+    "mode": "section",
+    "description": "Second module assigned after a strong first-module performance.",
+    "totalDurationSec": 960,
+    "sections": [
+      {
+        "id": "sat-rw-m2h",
+        "label": "Module 2",
+        "section": "rw",
+        "questionIds": ["rw5", "rw6", "rw9", "rw10"],
+        "durationSec": 960
+      }
+    ]
+  },
+  {
+    "id": "sat-math-full",
+    "title": "Digital SAT — Math",
+    "exam": "sat",
+    "mode": "full",
+    "description": "Adaptive two-module Math test with calculator allowed.",
+    "totalDurationSec": 1920,
+    "sections": [
+      {
+        "id": "sat-math-m1",
+        "label": "Module 1",
+        "section": "math",
+        "questionIds": ["m1", "m2", "m3", "m4"],
+        "durationSec": 960,
+        "instructions": "Calculator allowed. Grid-in answers should be numbers only."
+      }
+    ],
+    "adaptive": {
+      "firstSectionId": "sat-math-m1",
+      "rules": [
+        { "minAccuracy": 70, "nextTestId": "sat-math-m2-harder" },
+        { "minAccuracy": 0, "nextTestId": "sat-math-m2-easier" }
+      ],
+      "fallbackTestId": "sat-math-m2-easier"
+    }
+  },
+  {
+    "id": "sat-math-m2-easier",
+    "title": "Digital SAT — Math Module 2 (Standard)",
+    "exam": "sat",
+    "mode": "section",
+    "description": "Second math module after a standard first-module performance.",
+    "totalDurationSec": 960,
+    "sections": [
+      {
+        "id": "sat-math-m2e",
+        "label": "Module 2",
+        "section": "math",
+        "questionIds": ["m5", "m6", "m7"],
+        "durationSec": 960
+      }
+    ]
+  },
+  {
+    "id": "sat-math-m2-harder",
+    "title": "Digital SAT — Math Module 2 (Challenging)",
+    "exam": "sat",
+    "mode": "section",
+    "description": "Second math module after a strong first-module performance.",
+    "totalDurationSec": 960,
+    "sections": [
+      {
+        "id": "sat-math-m2h",
+        "label": "Module 2",
+        "questionIds": ["m6", "m7", "m8"],
+        "durationSec": 960
+      }
+    ]
+  },
+  {
+    "id": "sat-quick-drill",
+    "title": "10-Minute SAT Mixed Drill",
+    "exam": "sat",
+    "mode": "drill",
+    "description": "Mixed Reading & Writing and Math questions.",
+    "totalDurationSec": 600,
+    "sections": [
+      {
+        "id": "sat-mixed",
+        "label": "Mixed drill",
+        "section": "rw",
+        "questionIds": ["rw1", "rw4", "m1", "m3", "m6"],
+        "durationSec": 600
+      }
+    ]
+  }
+]

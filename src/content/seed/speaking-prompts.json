@@ -1,0 +1,8 @@
+[
+  { "id": "sp1-hometown", "part": 1, "prompt": "Where is your hometown, and what do you like most about it?" },
+  { "id": "sp1-study", "part": 1, "prompt": "Are you studying or working at the moment? Why did you choose that?" },
+  { "id": "sp2-place", "part": 2, "prompt": "Describe a quiet place where you like to spend time. You should say: where it is, how you found it, what you do there, and explain why it is special to you." },
+  { "id": "sp2-skill", "part": 2, "prompt": "Describe a skill you would like to learn. You should say: what the skill is, why you want to learn it, how you would learn it, and how useful it would be." },
+  { "id": "sp3-technology", "part": 3, "prompt": "How has technology changed the way people learn languages? Do you think this is mostly positive?" },
+  { "id": "sp3-community", "part": 3, "prompt": "Why do some communities organise shared gardens? What problems can they cause?" }
+]

@@ -1,0 +1,119 @@
+# Free deployment guide
+
+Everything below uses free tiers. No credit card is required for Cloudflare Pages, Supabase free, Gemini/Groq/OpenRouter free keys, or GitHub.
+
+## 1. Push the code
+
+The repository is `https://github.com/Afnan-w/preppath`. Commit and push from the `preppath` folder.
+
+## 2. Cloudflare Pages (frontend)
+
+1. Log in to Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Select `Afnan-w/preppath`.
+3. Build settings:
+   - Framework preset: **Vite**
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Node version: `20` or newer (set `NODE_VERSION=20` if needed)
+4. Add build-time environment variables (only public values):
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+   - `VITE_LOCAL_DEMO=false`
+5. Deploy. Your site will be at `https://preppath.pages.dev`.
+
+> If you leave Supabase variables empty, the site works as a local demo on each visitor's device.
+
+## 3. Supabase (database, auth, storage, edge functions)
+
+1. Create a free project at supabase.com.
+2. SQL Editor → paste and run `supabase/migrations/0001_init.sql`.
+3. Authentication → Providers:
+   - Enable **Email**.
+   - Enable **Google** and add `https://preppath.pages.dev` (and your custom domain) to allowed redirect URLs.
+   - Set Site URL to your Cloudflare Pages URL.
+4. Storage → create a bucket named `audio` (private) if you want admin-uploaded listening audio.
+5. Install the Supabase CLI locally, then:
+
+```bash
+supabase login
+supabase link --project-ref YOUR_PROJECT_REF
+supabase functions deploy ai-proxy
+supabase functions deploy process-ai-jobs
+supabase functions deploy admin-action
+```
+
+6. Put secrets on Supabase (never in the frontend):
+
+```bash
+supabase secrets set AI_PROVIDER=gemini
+supabase secrets set AI_MODEL=gemini-2.0-flash
+supabase secrets set GEMINI_API_KEY=YOUR_FREE_KEY
+supabase secrets set GROQ_API_KEY=YOUR_FREE_KEY
+supabase secrets set OPENROUTER_API_KEY=YOUR_FREE_KEY
+supabase secrets set SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+supabase secrets set SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_KEY
+supabase secrets set SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
+supabase secrets set AI_DAILY_LIMIT=20
+supabase secrets set CRON_SECRET=some-long-random-string
+```
+
+The Edge Function names above read these from `Deno.env`. The browser only ever sees the anon key, protected by RLS.
+
+## 4. Queue worker (optional but recommended)
+
+Long feedback jobs are stored in `ai_jobs`. Process them with `pg_cron` in Supabase:
+
+```sql
+create extension if not exists pg_cron;
+select cron.schedule(
+  'preppath-ai-jobs',
+  '*/5 * * * *',
+  $$
+  select net.http_post(
+    url := 'https://YOUR-PROJECT.supabase.co/functions/v1/process-ai-jobs',
+    headers := jsonb_build_object('Content-Type','application/json','x-cron-secret','YOUR_CRON_SECRET'),
+    body := '{}'::jsonb
+  );
+  $$
+);
+```
+
+Enable the `pg_net` extension first if prompted. If you skip this, the client still processes its local queue when online.
+
+## 5. First admin
+
+After signing up, promote your user in the Supabase SQL editor:
+
+```sql
+insert into public.user_roles (user_id, role)
+values ('YOUR_AUTH_UID', 'admin')
+on conflict (user_id) do update set role = 'admin';
+```
+
+Find your UID in Authentication → Users. The admin panel is then available at `/admin`.
+
+## 6. Free AI key setup
+
+- **Google Gemini:** Google AI Studio → Get API key. Free tier includes a generous daily allowance.
+- **Groq:** console.groq.com → API keys. Free tier has per-minute request limits.
+- **OpenRouter:** openrouter.ai → Keys. Select models marked free.
+
+Set `AI_PROVIDER` to one of `gemini`, `groq`, `openrouter`. The proxy falls back to the other providers if a key is missing or a quota is hit.
+
+## 7. PWA checks
+
+After deployment, open the site on a phone:
+- Chrome/Edge: install prompt should appear.
+- iOS Safari: Share → Add to Home Screen.
+- Turn on airplane mode and open an already-loaded practice page — it should still work.
+
+## 8. Local development with Supabase
+
+```bash
+cp .env.example .env
+# edit .env with your public Supabase URL + anon key
+npm run dev
+supabase functions serve
+```
+
+Keep all real secrets out of Git. `.env` is gitignored; only `.env.example` is committed.

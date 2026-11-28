@@ -1,0 +1,6 @@
+{
+  "app": { "name": "PrepPath", "tagline": "تدرب بذكاء. احصل على نتيجة أعلى." },
+  "nav": { "dashboard": "لوحة التحكم", "tests": "الاختبارات التجريبية", "trainer": "المدرب", "notebook": "الدفتر", "writing": "الكتابة", "speaking": "التحدث", "tutor": "اسأل المعلم", "admin": "الإدارة" },
+  "common": { "start": "ابدأ", "continue": "متابعة", "save": "حفظ", "cancel": "إلغاء", "loading": "جار التحميل…", "minutes": "دقيقة", "estimate": "تقدير", "aiNotice": "قد يخطئ الذكاء الاصطناعي." },
+  "disclaimer": "PrepPath غير تابع لـ IELTS أو British Council أو IDP أو Cambridge أو College Board أو SAT. الدرجات تقديرية فقط."
+}

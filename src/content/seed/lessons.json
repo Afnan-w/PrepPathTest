@@ -1,0 +1,114 @@
+[
+  {
+    "id": "l-ielts-overview",
+    "exam": "ielts-academic",
+    "section": "reading",
+    "title": "IELTS format and scoring",
+    "summary": "Four sections, two band scores, and how the overall band is calculated.",
+    "minutes": 6,
+    "body": [
+      "IELTS has Listening, Reading, Writing and Speaking. Each section receives a band from 0 to 9 in half-band steps.",
+      "Academic and General Training share Listening and Speaking but differ in Reading and Writing.",
+      "The overall band is the average of the four section bands, rounded using IELTS half-band rules. PrepPath uses the same rounding logic for estimates.",
+      "Official scores are issued only by authorised IELTS test centres. PrepPath scores are practice estimates."
+    ]
+  },
+  {
+    "id": "l-sat-overview",
+    "exam": "sat",
+    "section": "rw",
+    "title": "Digital SAT format and scoring",
+    "summary": "Two sections, adaptive modules, and the 400–1600 scale.",
+    "minutes": 5,
+    "body": [
+      "The Digital SAT has Reading & Writing and Math. Each section has two modules.",
+      "Performance on Module 1 determines whether Module 2 is standard or challenging.",
+      "Each section is scored 200–800; the total is 400–1600. PrepPath estimates are approximate.",
+      "You may use an approved calculator for the entire Math section."
+    ]
+  },
+  {
+    "id": "l-ielts-tfng",
+    "exam": "ielts-academic",
+    "section": "reading",
+    "title": "True / False / Not Given",
+    "summary": "How to tell a contradiction from missing information.",
+    "minutes": 4,
+    "body": [
+      "True means the statement matches the passage. False means the passage says the opposite.",
+      "Not Given means the passage does not provide enough information to decide.",
+      "Underline keywords in the question, then locate the matching idea in the passage rather than matching individual words.",
+      "Watch for changed quantifiers: 'most' is not the same as 'all'."
+    ]
+  },
+  {
+    "id": "l-ielts-listening",
+    "exam": "ielts-general",
+    "section": "listening",
+    "title": "Listening: forms and note completion",
+    "summary": "Predict the answer type before the audio starts.",
+    "minutes": 5,
+    "body": [
+      "Read the questions quickly and predict whether you need a number, a name, a day or a short noun phrase.",
+      "Listen for synonyms: the recording rarely repeats the wording of the question exactly.",
+      "Spelling and singular/plural forms matter. Check the word count limit.",
+      "If you miss an answer, move on immediately so you do not lose the next one."
+    ]
+  },
+  {
+    "id": "l-ielts-writing-task2",
+    "exam": "ielts-academic",
+    "section": "writing",
+    "title": "Writing Task 2 structure",
+    "summary": "A reliable four-paragraph essay plan.",
+    "minutes": 7,
+    "body": [
+      "Paragraph 1: introduce the topic and state your clear position.",
+      "Paragraph 2: first main idea with a specific explanation and example.",
+      "Paragraph 3: second main idea, or a balanced counter-argument if the prompt asks for discussion.",
+      "Paragraph 4: conclude by restating your position and a practical implication. Aim for at least 250 words."
+    ]
+  },
+  {
+    "id": "l-ielts-speaking",
+    "exam": "ielts-general",
+    "section": "speaking",
+    "title": "Speaking Part 2 cue cards",
+    "summary": "Use the preparation minute without writing a script.",
+    "minutes": 4,
+    "body": [
+      "Note four keywords: who, when, where and what happened.",
+      "Speak for close to two minutes. It is acceptable to pause briefly to think.",
+      "Extend answers with a short story and a reflection rather than memorising a full text.",
+      "Use the browser speaking tool in PrepPath to practise with transcription and feedback."
+    ]
+  },
+  {
+    "id": "l-sat-rw",
+    "exam": "sat",
+    "section": "rw",
+    "title": "SAT Reading & Writing: evidence questions",
+    "summary": "Let the answer be proven by a single line of text.",
+    "minutes": 5,
+    "body": [
+      "Read the question first, then return to the relevant line reference in the passage.",
+      "For evidence pairs, choose the option that directly supports your answer to the previous question.",
+      "Eliminate choices that are true in general but not supported by this passage.",
+      "Vocabulary questions: substitute your own word and reread the full sentence."
+    ]
+  },
+  {
+    "id": "l-sat-math",
+    "exam": "sat",
+    "section": "math",
+    "title": "SAT Math: grid-in strategy",
+    "summary": "Avoid common grid-in mistakes.",
+    "minutes": 4,
+    "body": [
+      "Grid-in answers never include negative numbers, pi, variables or units.",
+      "If your answer is a decimal, enter the exact terminating decimal when possible.",
+      "Use the built-in calculator for arithmetic, but set up the algebra first.",
+      "Check whether the question asks for x, y, or an expression such as 2x."
+    ]
+  }
+]

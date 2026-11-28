@@ -1,0 +1,26 @@
+[
+  {
+    "id": "w-academic-task1",
+    "exam": "ielts-academic",
+    "task": "task1",
+    "prompt": "The table below shows the number of visitors to three city gardens in 2020, 2022 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Data: Riverside 1,200 / 1,800 / 2,400; North Park 900 / 850 / 1,100; Elm Court 400 / 700 / 650. Write at least 150 words."
+  },
+  {
+    "id": "w-general-task1",
+    "exam": "ielts-general",
+    "task": "task1",
+    "prompt": "You borrowed a grammar book from a classmate and accidentally spilled coffee on it. Write a letter to your classmate. In your letter: apologise for what happened; explain how it happened; offer to replace or repair the book. Write at least 150 words."
+  },
+  {
+    "id": "w-task2-education",
+    "exam": "ielts-academic",
+    "task": "task2",
+    "prompt": "Some people think that students should learn practical skills such as budgeting and cooking at school. Others believe schools should focus only on academic subjects. Discuss both views and give your own opinion. Write at least 250 words."
+  },
+  {
+    "id": "w-task2-technology",
+    "exam": "ielts-general",
+    "task": "task2",
+    "prompt": "In many countries, people increasingly use translation apps instead of learning a second language. Do the advantages of this trend outweigh the disadvantages? Write at least 250 words."
+  }
+]
