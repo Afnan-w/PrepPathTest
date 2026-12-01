@@ -25,8 +25,8 @@ export function App() {
   return (
     <Suspense fallback={<div className="p-10"><Spinner label={`Loading ${appConfig.name}…`} /></div>}>
       <Routes>
+        <Route index element={<Landing />} />
         <Route element={<Layout />}>
-          <Route index element={<Landing />} />
           <Route path="help/:exam" element={<Help />} />
           <Route path="privacy" element={<Legal kind="privacy" />} />
           <Route path="terms" element={<Legal kind="terms" />} />
