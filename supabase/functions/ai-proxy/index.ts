@@ -77,7 +77,7 @@ async function callProvider(messages: Message[], wantsJson: boolean) {
           headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${apiKey}`,
-            'HTTP-Referer': Deno.env.get('PUBLIC_SITE_URL') ?? 'https://preppathtest.pages.dev',
+            'HTTP-Referer': Deno.env.get('PUBLIC_SITE_URL') ?? 'https://preppathtest.vercel.app',
             'X-Title': Deno.env.get('APP_NAME') ?? 'PrepPathTest',
           },
           body: JSON.stringify({

@@ -1,26 +1,28 @@
 # Free deployment guide
 
-Everything below uses free tiers. No credit card is required for Cloudflare Pages, Supabase free, Gemini/Groq/OpenRouter free keys, or GitHub.
+Everything below uses free tiers. No credit card is required for Vercel Hobby, Supabase free, Gemini/Groq/OpenRouter free keys, or GitHub.
 
 ## 1. Push the code
 
 The repository is `https://github.com/Afnan-w/PrepPathTest`. Commit and push from the `preppath` folder.
 
-## 2. Cloudflare Pages (frontend)
+## 2. Vercel (frontend)
 
-1. Log in to Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Select `Afnan-w/PrepPathTest`.
-3. Name the Pages project `preppathtest` (a lowercase version of the repository name).
-4. Build settings:
-   - Framework preset: **Vite**
+1. Log in to Vercel → **Add New** → **Project** → import `Afnan-w/PrepPathTest`.
+2. Framework preset: **Vite**. Leave the root directory as the repository root.
+3. Build settings:
    - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Node version: `20` or newer (set `NODE_VERSION=20` if needed)
-5. Add build-time environment variables (only public values):
+   - Output directory: `dist`
+   - Install command: `npm install` (the default works)
+   - Node version: `20` or newer (Vercel's default is fine)
+4. Add build-time environment variables (only public values):
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
    - `VITE_LOCAL_DEMO=false`
-6. Deploy. Your site will be at `https://preppathtest.pages.dev`.
+5. Deploy. Vercel will give you a URL like `https://preppathtest.vercel.app`.
+6. The committed `vercel.json` rewrites unknown paths to `/index.html`, so refreshing `/dashboard` or `/tests` works with React Router.
+
+> Replace `https://preppathtest.vercel.app` below with your real Vercel URL if Vercel assigned a different project name or you use a custom domain.
 
 > If you leave Supabase variables empty, the site works as a local demo on each visitor's device.
 
@@ -32,8 +34,8 @@ The repository is `https://github.com/Afnan-w/PrepPathTest`. Commit and push fro
    - It is safe to run again: tables use `if not exists` and policies are only created when missing — nothing is dropped or deleted.
    - Confirm it worked in **Table Editor** — you should see `profiles` and `test_attempts`.
 3. Authentication → URL Configuration:
-   - Site URL: `https://preppathtest.pages.dev`.
-   - Redirect URLs: add **both** `https://preppathtest.pages.dev` and `https://preppathtest.pages.dev/**`.
+   - Site URL: `https://preppathtest.vercel.app`.
+   - Redirect URLs: add **both** `https://preppathtest.vercel.app` and `https://preppathtest.vercel.app/**`.
    - For local development also add `http://localhost:5173` and `http://localhost:5173/**`. The `/**` form covers OAuth callbacks and any nested route; the plain URL is useful too, so keep both.
 4. Authentication → Providers:
    - Enable **Email**. With **Confirm email** off, signup signs the user in immediately. With it on, the signup screen shows a “check your email” message.
@@ -64,7 +66,7 @@ supabase secrets set AI_DAILY_LIMIT=20
 supabase secrets set CRON_SECRET=some-long-random-string
 # Optional branding metadata sent to AI providers (defaults shown):
 supabase secrets set APP_NAME=PrepPathTest
-supabase secrets set PUBLIC_SITE_URL=https://preppathtest.pages.dev
+supabase secrets set PUBLIC_SITE_URL=https://preppathtest.vercel.app
 ```
 
 The Edge Function names above read these from `Deno.env`. The browser only ever sees the anon key, protected by RLS.

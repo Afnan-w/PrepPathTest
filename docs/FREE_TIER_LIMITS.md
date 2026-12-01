@@ -4,7 +4,7 @@ Free tiers change. Verify current numbers in each provider's dashboard before la
 
 | Service | Free allowance (approximate) | PrepPathTest mitigation |
 | --- | --- | --- |
-| Cloudflare Pages | Unlimited bandwidth, ~500 builds/month | Static build only; no server cost |
+| Vercel Hobby | Free static hosting with automatic Git deploys | Static build only; no serverless calls |
 | Supabase Postgres | ~500 MB database | Local-first writes; small JSON payloads |
 | Supabase Auth | ~50k monthly active users | Guest mode reduces account creation |
 | Supabase Storage | ~1 GB | Only admin-uploaded audio; TTS scripts need no storage |
@@ -26,5 +26,5 @@ Free tiers change. Verify current numbers in each provider's dashboard before la
 
 - Supabase free projects pause after extended inactivity — the first request after waking may be slow.
 - Edge Function cold starts add latency; the UI shows loading states.
-- Cloudflare build minutes are finite; avoid unnecessary rebuilds.
+- Vercel free build minutes are finite; avoid unnecessary rebuilds.
 - Free AI models can be rate-limited during peak hours; the proxy tries other configured providers.

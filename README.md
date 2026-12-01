@@ -37,7 +37,7 @@ Then apply `supabase/migrations/0001_init.sql` in the Supabase SQL editor and de
 ## Stack
 
 - **Frontend:** Vite + React + TypeScript + Tailwind CSS v4
-- **Hosting:** Cloudflare Pages free tier (static PWA)
+- **Hosting:** Vercel Hobby free tier (static PWA)
 - **Backend:** Supabase free tier — Postgres, Auth, Storage, RLS, Edge Functions
 - **AI:** provider-agnostic layer (Gemini / Groq / OpenRouter) behind a Supabase Edge Function, with cache, daily rate limits and queued jobs
 - **Speaking:** browser Web Speech API, no paid speech service
