@@ -120,7 +120,7 @@ export default function Notebook() {
                   </div>
                   <p className="text-sm font-medium">{question.prompt}</p>
                   <p className="mt-1 text-sm text-green-700 dark:text-green-300">Answer: {String(question.answer)}</p>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{question.explanation}</p>
+                  <p className="mt-1 text-sm text-muted dark:text-cream/60">{question.explanation}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Button
                       size="sm"
@@ -167,7 +167,7 @@ export default function Notebook() {
               cards.map((card) => (
                 <Card key={card.id} className="p-4">
                   <p className="text-sm font-medium">{card.front}</p>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{card.back}</p>
+                  <p className="mt-1 text-sm text-muted dark:text-cream/60">{card.back}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {card.tags.map((tag) => <Badge key={tag} tone="slate">{tag}</Badge>)}
                     <Badge tone="brand">Box {card.box}</Badge>
@@ -183,10 +183,10 @@ export default function Notebook() {
         currentCard ? (
           <Card className="mx-auto max-w-2xl p-8 text-center">
             <Brain className="mx-auto mb-3 h-8 w-8 text-brand-600" />
-            <p className="text-xs uppercase tracking-wide text-slate-500">Due card · Box {currentCard.box}</p>
+            <p className="text-xs uppercase tracking-wide text-muted dark:text-cream/55">Due card · Box {currentCard.box}</p>
             <h2 className="mt-3 text-xl font-semibold">{currentCard.front}</h2>
             {revealed ? (
-              <p className="mt-4 rounded-xl bg-slate-100 p-4 text-left text-sm dark:bg-slate-800">{currentCard.back}</p>
+              <p className="mt-4 rounded-xl bg-cream-deep p-4 text-left text-sm dark:bg-white/10">{currentCard.back}</p>
             ) : (
               <Button className="mt-5" onClick={() => setRevealed(true)}>Reveal answer</Button>
             )}

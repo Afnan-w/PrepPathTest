@@ -84,7 +84,7 @@ export default function Dashboard() {
     return (
       <Card className="mx-auto max-w-xl p-8 text-center">
         <h1 className="text-2xl font-bold">Your dashboard is waiting</h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-2 text-sm text-muted dark:text-cream/60">
           Sign in or continue as a guest to track scores, streaks and daily goals.
         </p>
         <Link to="/auth" className="mt-5 inline-block">
@@ -138,21 +138,24 @@ export default function Dashboard() {
               <h2 className="font-semibold">Daily goal</h2>
               <Flame className="h-4 w-4 text-amber-500" />
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-sm text-muted dark:text-cream/60">
               {goalMinutes} minutes · {todayTasks} tasks done today
             </p>
             <ProgressBar className="mt-3" value={goalProgress} />
-            <Link to="/trainer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 underline">
+            <Link
+              to="/trainer"
+              className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 underline dark:text-brand-300"
+            >
               Open trainer <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </Card>
           <Card className="p-5">
             <h2 className="font-semibold">Next milestone</h2>
-            <p className="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-2 flex items-center gap-2 text-sm text-muted dark:text-cream/60">
               <CalendarDays className="h-4 w-4" />
               {profile?.examDate ? `Exam on ${profile.examDate}` : 'Add an exam date in onboarding'}
             </p>
-            <p className="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-2 flex items-center gap-2 text-sm text-muted dark:text-cream/60">
               <Target className="h-4 w-4" />
               {target - latestScore > 0 ? `${target - latestScore} points/bands to go` : 'Target reached in practice'}
             </p>
@@ -163,7 +166,7 @@ export default function Dashboard() {
       <div>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-xl font-bold">Continue learning</h2>
-          <Link to="/tests" className="text-sm font-semibold text-brand-700 underline">
+          <Link to="/tests" className="text-sm font-semibold text-brand-700 underline dark:text-brand-300">
             All tests
           </Link>
         </div>
@@ -176,7 +179,7 @@ export default function Dashboard() {
             <Link key={item.to} to={item.to}>
               <Card className="h-full p-5 transition hover:border-brand-500">
                 <h3 className="font-semibold">{item.title}</h3>
-                <p className="mt-1 text-sm text-slate-500">{item.body}</p>
+                <p className="mt-1 text-sm text-muted dark:text-cream/55">{item.body}</p>
               </Card>
             </Link>
           ))}
@@ -186,7 +189,7 @@ export default function Dashboard() {
       {lastAttempt && (
         <Card className="p-5">
           <h2 className="font-semibold">Most recent attempt</h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-muted dark:text-cream/60">
             {getTest(lastAttempt.testId)?.title ?? lastAttempt.testId} · started{' '}
             {new Date(lastAttempt.startedAt).toLocaleString()} · elapsed {formatDuration((lastAttempt.completedAt ?? Date.now()) / 1000 - lastAttempt.startedAt / 1000)}
           </p>

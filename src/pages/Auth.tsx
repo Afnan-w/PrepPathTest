@@ -79,9 +79,9 @@ export default function Auth() {
             {busy ? 'Please wait…' : mode === 'in' ? 'Sign in' : 'Create account'}
           </Button>
         </form>
-        <div className="flex items-center gap-3 text-xs text-slate-400">
-          <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" /> or{' '}
-          <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
+        <div className="flex items-center gap-3 text-xs text-muted dark:text-cream/50">
+          <span className="h-px flex-1 bg-cream-deep dark:bg-white/15" /> or{' '}
+          <span className="h-px flex-1 bg-cream-deep dark:bg-white/15" />
         </div>
         <Button
           variant="secondary"

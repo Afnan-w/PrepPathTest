@@ -80,7 +80,7 @@ export default function Writing() {
             ))}
           </Select>
         </label>
-        <div className="rounded-xl bg-slate-50 p-4 text-sm leading-6 dark:bg-slate-800/60">
+        <div className="rounded-xl bg-cream p-4 text-sm leading-6 dark:bg-white/10">
           {prompt.prompt}
         </div>
         <label className="block text-sm font-medium">
@@ -116,13 +116,13 @@ export default function Writing() {
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(result.criteria).map(([key, value]) => (
-              <div key={key} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
-                <p className="text-xs text-slate-500">{key}</p>
+              <div key={key} className="rounded-xl border border-line p-3 dark:border-white/15">
+                <p className="text-xs text-muted dark:text-cream/55">{key}</p>
                 <p className="text-xl font-bold">{value}</p>
               </div>
             ))}
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted dark:text-cream/55">
             Overall from criteria: {overallBand(Object.values(result.criteria))}
           </p>
 
@@ -146,7 +146,7 @@ export default function Writing() {
               <h3 className="mb-2 font-semibold">Sentence-level corrections</h3>
               <div className="space-y-2">
                 {result.corrections.map((item, index) => (
-                  <div key={index} className="rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
+                  <div key={index} className="rounded-lg bg-cream p-3 text-sm dark:bg-white/10">
                     <span className="text-red-600 dark:text-red-300">{item.original}</span>{' → '}
                     <span className="text-green-700 dark:text-green-300">{item.suggestion}</span>
                   </div>
@@ -159,7 +159,7 @@ export default function Writing() {
             <h3 className="mb-2 flex items-center gap-2 font-semibold">
               <Bot className="h-4 w-4" /> Improved sample answer
             </h3>
-            <p className="whitespace-pre-wrap rounded-xl bg-slate-50 p-4 text-sm leading-7 dark:bg-slate-800/60">
+            <p className="whitespace-pre-wrap rounded-xl bg-cream p-4 text-sm leading-7 dark:bg-white/10">
               {result.improvedSample}
             </p>
           </div>

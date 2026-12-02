@@ -154,7 +154,9 @@ export default function Results() {
     return (
       <Card className="mx-auto max-w-lg p-8 text-center">
         <h1 className="text-xl font-bold">Attempt not found</h1>
-        <Link to="/tests" className="mt-3 inline-block text-brand-700 underline">Back to tests</Link>
+        <Link to="/tests" className="mt-3 inline-block text-brand-700 underline dark:text-brand-300">
+          Back to tests
+        </Link>
       </Card>
     );
   }
@@ -214,7 +216,7 @@ export default function Results() {
                   <span>{key}</span>
                   <span className="font-semibold">{value}</span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                <div className="h-2 overflow-hidden rounded-full bg-cream-deep dark:bg-white/10">
                   <div
                     className="h-full rounded-full bg-brand-600"
                     style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
@@ -223,7 +225,7 @@ export default function Results() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs text-slate-500">{appConfig.aiNotice}</p>
+          <p className="mt-4 text-xs text-muted dark:text-cream/55">{appConfig.aiNotice}</p>
         </Card>
       </div>
 
@@ -233,19 +235,19 @@ export default function Results() {
           <div className="grid gap-4 md:grid-cols-3">
             <div>
               <h3 className="text-sm font-semibold text-green-700 dark:text-green-300">Strengths</h3>
-              <ul className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <ul className="mt-1 text-sm text-muted dark:text-cream/60">
                 {report.strengths.map((s) => <li key={s}>• {s}</li>)}
               </ul>
             </div>
             <div>
               <h3 className="text-sm font-semibold text-amber-700 dark:text-amber-300">Weaknesses</h3>
-              <ul className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <ul className="mt-1 text-sm text-muted dark:text-cream/60">
                 {report.weaknesses.map((s) => <li key={s}>• {s}</li>)}
               </ul>
             </div>
             <div>
               <h3 className="text-sm font-semibold text-brand-700 dark:text-brand-300">Recommendations</h3>
-              <ul className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <ul className="mt-1 text-sm text-muted dark:text-cream/60">
                 {report.recommendations.map((s) => <li key={s}>• {s}</li>)}
               </ul>
             </div>
@@ -270,7 +272,7 @@ export default function Results() {
                 )}
                 <Badge tone="slate">{row.question.type}</Badge>
                 <Badge tone="slate">{row.question.topic}</Badge>
-                <span className="ml-auto flex items-center gap-1 text-xs text-slate-500">
+                <span className="ml-auto flex items-center gap-1 text-xs text-muted dark:text-cream/55">
                   <Clock3 className="h-3.5 w-3.5" /> {formatDuration(row.timeSec)}
                 </span>
               </div>
@@ -282,7 +284,7 @@ export default function Results() {
                   Your answer: {String(row.value ?? 'No answer')} · Correct: {String(row.question.answer)}
                 </p>
               )}
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{row.question.explanation}</p>
+              <p className="mt-2 text-sm text-muted dark:text-cream/60">{row.question.explanation}</p>
               {aiExplanations[row.question.id] && (
                 <p className="mt-2 rounded-lg bg-brand-50 p-3 text-sm text-brand-900 dark:bg-brand-900/30 dark:text-brand-100">
                   <Bot className="mr-1 inline h-4 w-4" /> {aiExplanations[row.question.id]}

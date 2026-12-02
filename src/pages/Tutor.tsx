@@ -26,8 +26,8 @@ export default function Tutor() {
           </Select>
         </label>
         {question && (
-          <p className="mt-3 rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-800/60">
-            {question.prompt} <span className="text-slate-500">(Answer: {String(question.answer)})</span>
+          <p className="mt-3 rounded-lg bg-cream p-3 text-sm dark:bg-white/10">
+            {question.prompt} <span className="text-muted dark:text-cream/55">(Answer: {String(question.answer)})</span>
           </p>
         )}
       </Card>

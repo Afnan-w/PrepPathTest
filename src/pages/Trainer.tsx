@@ -132,7 +132,7 @@ export default function Trainer() {
                 <h3 className="font-semibold">{lesson.title}</h3>
                 <Badge tone="slate">{lesson.minutes} min</Badge>
               </div>
-              <p className="text-sm text-slate-600 dark:text-slate-400">{lesson.summary}</p>
+              <p className="text-sm text-muted dark:text-cream/60">{lesson.summary}</p>
               <ul className="mt-3 space-y-1 text-sm">
                 {lesson.body.map((line) => (
                   <li key={line}>• {line}</li>
@@ -148,7 +148,7 @@ export default function Trainer() {
               <h2 className="flex items-center gap-2 font-semibold">
                 <WandSparkles className="h-5 w-5 text-brand-600" /> Adaptive study plan
               </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-1 text-sm text-muted dark:text-cream/60">
                 Built from your diagnostic, {mistakes.length} mistakes and {feedback.length} feedback reports.
                 {weakTopics.length > 0 && ` Weak areas: ${weakTopics.join(', ')}.`}
               </p>
@@ -172,7 +172,7 @@ export default function Trainer() {
                 {plan.tasks.map((task) => (
                   <div
                     key={task.id}
-                    className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700"
+                    className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-3 dark:border-white/15"
                   >
                     <Checkbox
                       label=""
@@ -184,7 +184,7 @@ export default function Trainer() {
                       <p className={`text-sm font-medium ${task.completed ? 'line-through opacity-60' : ''}`}>
                         {task.title}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted dark:text-cream/55">
                         {task.date} · {task.durationMin} min · {task.type}
                       </p>
                     </div>
@@ -194,7 +194,7 @@ export default function Trainer() {
                   </div>
                 ))}
               </div>
-              <p className="mt-4 flex items-center gap-2 text-xs text-slate-500">
+              <p className="mt-4 flex items-center gap-2 text-xs text-muted dark:text-cream/55">
                 <CalendarCheck2 className="h-3.5 w-3.5" /> The plan is rebuilt after every mock test.
               </p>
             </Card>
@@ -204,7 +204,7 @@ export default function Trainer() {
             <h3 className="flex items-center gap-2 font-semibold">
               <Sparkles className="h-4 w-4 text-brand-600" /> How adaptation works
             </h3>
-            <ul className="mt-2 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+            <ul className="mt-2 space-y-1 text-sm text-muted dark:text-cream/60">
               <li>• Wrong answers are collected in the mistake notebook with topic tags.</li>
               <li>• Your three most-missed topics become the next cycle's practice tasks.</li>
               <li>• Difficulty rises when your mock accuracy is above 70%.</li>
@@ -213,7 +213,7 @@ export default function Trainer() {
           </Card>
         </div>
       )}
-      <p className="text-center text-xs text-slate-500">Today: {todayKey()}</p>
+      <p className="text-center text-xs text-muted dark:text-cream/55">Today: {todayKey()}</p>
     </div>
   );
 }

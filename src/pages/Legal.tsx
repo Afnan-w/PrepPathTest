@@ -45,15 +45,15 @@ export default function Legal({ kind }: { kind: Kind }) {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <SectionHeading title={page.title} subtitle={page.intro} />
-      <Card className="space-y-5 p-6 text-sm leading-7 text-slate-700 dark:text-slate-300">
+      <Card className="space-y-5 p-6 text-sm leading-7 text-ink/80 dark:text-cream/70">
         {page.sections.map(([heading, body]) => (
           <section key={heading}>
-            <h2 className="font-semibold text-slate-900 dark:text-slate-100">{heading}</h2>
+            <h2 className="font-semibold text-ink dark:text-cream">{heading}</h2>
             <p>{body}</p>
           </section>
         ))}
       </Card>
-      <p className="text-center text-xs text-slate-500">{appConfig.disclaimer}</p>
+      <p className="text-center text-xs text-muted dark:text-cream/55">{appConfig.disclaimer}</p>
     </div>
   );
 }

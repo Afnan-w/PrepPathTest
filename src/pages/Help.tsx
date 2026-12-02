@@ -41,14 +41,14 @@ export default function Help() {
           .map(([name, value]) => (
             <Card key={name} className="p-5">
               <h2 className="mb-2 capitalize font-semibold">{name}</h2>
-              <p className="text-sm leading-6 text-slate-600 dark:text-slate-400">{value}</p>
+              <p className="text-sm leading-6 text-muted dark:text-cream/60">{value}</p>
             </Card>
           ))}
       </div>
 
       <Card className="p-5">
         <h2 className="mb-3 font-semibold">Test-day tips</h2>
-        <ul className="grid gap-2 text-sm text-slate-700 dark:text-slate-300 sm:grid-cols-2">
+        <ul className="grid gap-2 text-sm text-ink/80 dark:text-cream/70 sm:grid-cols-2">
           {data.tips.map((tip) => (
             <li key={tip}>• {tip}</li>
           ))}
@@ -64,8 +64,8 @@ export default function Help() {
                 <h3 className="font-semibold">{lesson.title}</h3>
                 <Badge tone="slate">{lesson.minutes} min</Badge>
               </div>
-              <p className="text-sm text-slate-600 dark:text-slate-400">{lesson.summary}</p>
-              <ul className="mt-3 space-y-1 text-sm text-slate-700 dark:text-slate-300">
+              <p className="text-sm text-muted dark:text-cream/60">{lesson.summary}</p>
+              <ul className="mt-3 space-y-1 text-sm text-ink/80 dark:text-cream/70">
                 {lesson.body.map((line) => (
                   <li key={line}>• {line}</li>
                 ))}
@@ -75,10 +75,13 @@ export default function Help() {
         </div>
       </div>
 
-      <Card className="p-5 text-sm text-slate-600 dark:text-slate-400">
-        <p className="font-semibold text-slate-800 dark:text-slate-200">Disclaimer</p>
+      <Card className="p-5 text-sm text-muted dark:text-cream/60">
+        <p className="font-semibold text-ink dark:text-cream">Disclaimer</p>
         <p className="mt-1">{appConfig.disclaimer}</p>
-        <Link to="/tests" className="mt-3 inline-block font-semibold text-brand-700 underline">
+        <Link
+          to="/tests"
+          className="mt-3 inline-block font-semibold text-brand-700 underline dark:text-brand-300"
+        >
           Try a mock test →
         </Link>
       </Card>

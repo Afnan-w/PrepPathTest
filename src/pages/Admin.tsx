@@ -63,7 +63,7 @@ export default function Admin() {
       <Card className="mx-auto max-w-lg p-8 text-center">
         <Lock className="mx-auto mb-3 h-8 w-8 text-amber-500" />
         <h1 className="text-xl font-bold">Admin area is protected</h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-2 text-sm text-muted dark:text-cream/60">
           In production, access is granted by the <code>user_roles</code> table and enforced with RLS.
           For the local demo you can enter with a visible flag.
         </p>
@@ -111,7 +111,7 @@ export default function Admin() {
         ].map((stat) => (
           <Card key={stat.label} className="p-4">
             <stat.icon className="mb-2 h-5 w-5 text-brand-600" />
-            <p className="text-xs uppercase tracking-wide text-slate-500">{stat.label}</p>
+            <p className="text-xs uppercase tracking-wide text-muted dark:text-cream/55">{stat.label}</p>
             <p className="text-2xl font-bold">{stat.value}</p>
           </Card>
         ))}
@@ -159,14 +159,14 @@ export default function Admin() {
             {busy ? 'Generating…' : 'Generate original draft'}
           </Button>
           {notice && <p className="text-sm text-brand-700 dark:text-brand-300">{notice}</p>}
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-muted dark:text-cream/55">
             The generator is instructed never to copy official IELTS, SAT, Cambridge or College Board material.
           </p>
         </Card>
 
         <Card className="p-5">
           <h2 className="mb-3 font-semibold">Content inventory</h2>
-          <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <ul className="space-y-2 text-sm text-muted dark:text-cream/60">
             <li>• {questions.length} seed questions</li>
             <li>• {passages.length} original passages</li>
             <li>• {tests.length} tests and drills</li>
@@ -183,11 +183,11 @@ export default function Admin() {
       <Card className="p-5">
         <h2 className="mb-3 font-semibold">Review queue</h2>
         {drafts.length === 0 ? (
-          <p className="text-sm text-slate-500">No drafts yet. Generate one above.</p>
+          <p className="text-sm text-muted dark:text-cream/55">No drafts yet. Generate one above.</p>
         ) : (
           <div className="space-y-3">
             {drafts.map((draft) => (
-              <div key={draft.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+              <div key={draft.id} className="rounded-xl border border-line p-4 dark:border-white/15">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <Badge tone={draft.status === 'published' ? 'green' : draft.status === 'approved' ? 'brand' : 'amber'}>
                     {draft.status}
@@ -196,7 +196,7 @@ export default function Admin() {
                   <Badge tone="slate">{draft.topic}</Badge>
                 </div>
                 <p className="text-sm font-medium">{draft.prompt}</p>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Answer: {draft.answer}</p>
+                <p className="mt-1 text-sm text-muted dark:text-cream/60">Answer: {draft.answer}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {draft.status === 'draft' && (
                     <Button size="sm" variant="secondary" onClick={() => void changeStatus(draft.id, 'review')}>
@@ -219,7 +219,7 @@ export default function Admin() {
       <Card className="p-5">
         <h2 className="mb-3 font-semibold">Most-missed questions</h2>
         {mistakeCounts.length === 0 ? (
-          <p className="text-sm text-slate-500">No mistakes recorded yet.</p>
+          <p className="text-sm text-muted dark:text-cream/55">No mistakes recorded yet.</p>
         ) : (
           <ul className="space-y-2 text-sm">
             {mistakeCounts.map((item) => (

@@ -56,7 +56,7 @@ export default function Onboarding() {
     <div className="mx-auto max-w-2xl space-y-6">
       <SectionHeading title="Set up your plan" subtitle="Four quick steps. You can change everything later." />
       <ProgressBar value={((step + 1) / steps.length) * 100} />
-      <p className="text-xs font-medium uppercase tracking-wide text-brand-700">
+      <p className="text-xs font-medium uppercase tracking-wide text-brand-900 dark:text-brand-300">
         Step {step + 1} of {steps.length}: {steps[step]}
       </p>
 
@@ -73,11 +73,11 @@ export default function Onboarding() {
                   className={`rounded-xl border p-4 text-left text-sm transition ${
                     exam === id
                       ? 'border-brand-600 bg-brand-50 ring-2 ring-brand-600/20 dark:bg-brand-900/30'
-                      : 'border-slate-200 hover:border-brand-400 dark:border-slate-700'
+                      : 'border-line hover:border-brand-400 dark:border-white/15'
                   }`}
                 >
                   <span className="block font-semibold">{appConfig.exams[id].label}</span>
-                  <span className="text-xs text-slate-500">{appConfig.exams[id].scoreLabel} score</span>
+                  <span className="text-xs text-muted dark:text-cream/55">{appConfig.exams[id].scoreLabel} score</span>
                 </button>
               ))}
             </div>
@@ -106,11 +106,11 @@ export default function Onboarding() {
 
         {step === 2 && (
           <div className="space-y-4">
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-sm text-muted dark:text-cream/60">
               Answer three quick questions so we can estimate your starting level.
             </p>
             {diagnosticQuestions.map((question) => (
-              <div key={question.id} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
+              <div key={question.id} className="rounded-xl border border-line p-3 dark:border-white/15">
                 <p className="text-sm font-medium">{question.prompt}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {(question.options ?? ['Your answer']).map((option) => (
@@ -121,7 +121,7 @@ export default function Onboarding() {
                       className={`rounded-lg px-3 py-1.5 text-xs ${
                         diagnostic[question.id] === option
                           ? 'bg-brand-700 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800'
+                          : 'bg-cream-deep dark:bg-white/10'
                       }`}
                     >
                       {option}
@@ -175,7 +175,7 @@ export default function Onboarding() {
         )}
       </div>
       {user?.isGuest && (
-        <p className="text-center text-xs text-slate-500">
+        <p className="text-center text-xs text-muted dark:text-cream/55">
           You are in guest mode. Sign up from the header to sync this plan.
         </p>
       )}

@@ -38,7 +38,7 @@ export default function Tests() {
           <h2 className="font-semibold">Resume where you left off</h2>
           <div className="mt-3 space-y-2">
             {[...activeByTest.entries()].map(([testId, attempt]) => (
-              <div key={attempt.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+              <div key={attempt.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-cream p-3 dark:bg-white/10">
                 <span className="text-sm">
                   {tests.find((t) => t.id === testId)?.title ?? testId} · saved{' '}
                   {new Date(attempt.startedAt).toLocaleString()}
@@ -74,8 +74,8 @@ export default function Tests() {
                       {test.adaptive && <Badge tone="green">Adaptive</Badge>}
                     </div>
                     <h3 className="font-semibold">{test.title}</h3>
-                    <p className="mt-1 flex-1 text-sm text-slate-600 dark:text-slate-400">{test.description}</p>
-                    <div className="mt-4 flex items-center justify-between gap-3 text-xs text-slate-500">
+                    <p className="mt-1 flex-1 text-sm text-muted dark:text-cream/60">{test.description}</p>
+                    <div className="mt-4 flex items-center justify-between gap-3 text-xs text-muted dark:text-cream/55">
                       <span className="flex items-center gap-1">
                         <Clock3 className="h-3.5 w-3.5" /> {formatDuration(test.totalDurationSec)}
                       </span>
@@ -94,8 +94,8 @@ export default function Tests() {
         );
       })}
 
-      <Card className="p-5 text-sm text-slate-600 dark:text-slate-400">
-        <p className="font-semibold text-slate-800 dark:text-slate-200">Guest mode</p>
+      <Card className="p-5 text-sm text-muted dark:text-cream/60">
+        <p className="font-semibold text-ink dark:text-cream">Guest mode</p>
         <p className="mt-1">
           You can take tests without an account. Progress is stored in this browser. Sign in from the header to sync it.
         </p>

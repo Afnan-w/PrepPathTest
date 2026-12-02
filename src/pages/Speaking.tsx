@@ -220,7 +220,7 @@ export default function Speaking() {
           </p>
         )}
 
-        <p className="rounded-xl bg-slate-50 p-4 text-sm dark:bg-slate-800/60">{prompt.prompt}</p>
+        <p className="rounded-xl bg-cream p-4 text-sm dark:bg-white/10">{prompt.prompt}</p>
 
         <label className="block text-sm font-medium">
           Transcript (edit if recognition missed words)
@@ -234,7 +234,7 @@ export default function Speaking() {
         </label>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-slate-500">{transcript.trim().split(/\s+/).filter(Boolean).length} words</p>
+          <p className="text-xs text-muted dark:text-cream/55">{transcript.trim().split(/\s+/).filter(Boolean).length} words</p>
           <Button onClick={() => void evaluate()} disabled={busy || !transcript.trim()}>
             {busy ? 'Evaluating…' : 'Get feedback'}
           </Button>
@@ -253,8 +253,8 @@ export default function Speaking() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(result.criteria).map(([key, value]) => (
-              <div key={key} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
-                <p className="text-xs capitalize text-slate-500">{key}</p>
+              <div key={key} className="rounded-xl border border-line p-3 dark:border-white/15">
+                <p className="text-xs capitalize text-muted dark:text-cream/55">{key}</p>
                 <p className="text-xl font-bold">{value}</p>
               </div>
             ))}
@@ -273,7 +273,7 @@ export default function Speaking() {
               {result.recommendations.map((item) => <p key={item} className="text-sm">• {item}</p>)}
             </div>
           </div>
-          <p className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+          <p className="flex items-center gap-2 text-sm text-muted dark:text-cream/60">
             <Bot className="h-4 w-4" /> Record again next week and compare your bands.
           </p>
           <Link to="/trainer?generate=1" className="inline-block">

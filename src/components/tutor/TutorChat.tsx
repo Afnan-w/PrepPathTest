@@ -48,7 +48,7 @@ export function TutorChat({ question }: { question?: Question }) {
       </p>
       <div className="flex-1 space-y-3 overflow-y-auto pr-1" aria-live="polite">
         {messages.length === 0 && (
-          <p className="py-10 text-center text-sm text-slate-500">
+          <p className="py-10 text-center text-sm text-muted dark:text-cream/55">
             Ask about a question type, a strategy, or the current question.
           </p>
         )}
@@ -58,7 +58,7 @@ export function TutorChat({ question }: { question?: Question }) {
             className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
               message.role === 'user'
                 ? 'ml-auto bg-brand-700 text-white'
-                : 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-100'
+                : 'bg-cream-deep text-ink dark:text-cream dark:bg-white/10 dark:text-cream'
             }`}
           >
             {message.content}

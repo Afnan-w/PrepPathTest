@@ -7,7 +7,7 @@ export interface ChartPoint {
 
 export function ProgressChart({ data, label = 'Score' }: { data: ChartPoint[]; label?: string }) {
   if (data.length === 0) {
-    return <p className="py-8 text-center text-sm text-slate-500">Complete a test to see progress.</p>;
+    return <p className="py-8 text-center text-sm text-muted dark:text-cream/60">Complete a test to see progress.</p>;
   }
   return (
     <div className="h-64 w-full" aria-label={`${label} progress chart`}>
@@ -20,7 +20,7 @@ export function ProgressChart({ data, label = 'Score' }: { data: ChartPoint[]; l
             contentStyle={{ borderRadius: 12, fontSize: 12 }}
             formatter={(value) => [String(value), label]}
           />
-          <Bar dataKey="value" fill="#0d9488" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="value" fill="#d62839" radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

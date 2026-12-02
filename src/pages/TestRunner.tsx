@@ -255,7 +255,7 @@ export default function TestRunner() {
     return (
       <Card className="mx-auto max-w-lg p-8 text-center">
         <h1 className="text-xl font-bold">Test not found</h1>
-        <Link to="/tests" className="mt-3 inline-block text-brand-700 underline">
+        <Link to="/tests" className="mt-3 inline-block text-brand-700 underline dark:text-brand-300">
           Back to tests
         </Link>
       </Card>
@@ -272,7 +272,7 @@ export default function TestRunner() {
       <Card className="mx-auto max-w-xl p-8 text-center">
         <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-brand-600" />
         <h1 className="text-2xl font-bold">Module 1 complete</h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{notice}</p>
+        <p className="mt-2 text-sm text-muted dark:text-cream/60">{notice}</p>
         <p className="mt-2 text-sm">
           Your next module: <strong>{nextTest?.title ?? adaptiveNext}</strong>
         </p>
@@ -292,10 +292,13 @@ export default function TestRunner() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-white p-4 shadow-card dark:border-white/10 dark:bg-dark-soft">
         <div>
-          <h1 className="text-xl font-bold">{test.title}</h1>
-          <p className="text-xs text-slate-500">{section.label} · {section.section.toUpperCase()}</p>
+          <p className="font-accent text-[10px] font-bold uppercase tracking-[0.18em] text-brand-700 dark:text-brand-300">
+            Exam in progress
+          </p>
+          <h1 className="mt-1 font-display text-xl font-extrabold tracking-tight sm:text-2xl">{test.title}</h1>
+          <p className="text-xs text-muted dark:text-cream/55">{section.label} · {section.section.toUpperCase()}</p>
         </div>
         <div className="flex items-center gap-3">
           <Badge tone={remaining < 60 ? 'red' : 'slate'} className="font-mono">
@@ -313,7 +316,7 @@ export default function TestRunner() {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="space-y-4">
           {passage && (
-            <details open className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <details open className="rounded-2xl border border-line bg-white p-4 dark:border-white/10 dark:bg-dark-soft">
               <summary className="cursor-pointer font-semibold">{passage.title} · {passage.wordCount} words</summary>
               <div className="prose-preppath mt-3 max-h-80 overflow-y-auto text-sm">
                 {passage.text.split('\n\n').map((paragraph, index) => (
@@ -331,7 +334,7 @@ export default function TestRunner() {
               <Button size="sm" variant="secondary" onClick={() => setShowScript((value) => !value)}>
                 {showScript ? 'Hide transcript' : 'Reveal transcript'}
               </Button>
-              {showScript && <p className="w-full text-sm leading-6 text-slate-600 dark:text-slate-400">{question.audioScript}</p>}
+              {showScript && <p className="w-full text-sm leading-6 text-muted dark:text-cream/60">{question.audioScript}</p>}
             </Card>
           )}
 
@@ -360,7 +363,7 @@ export default function TestRunner() {
                         'flex items-center gap-2 rounded-xl border p-2 transition',
                         selected
                           ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/30'
-                          : 'border-slate-200 dark:border-slate-700',
+                          : 'border-line dark:border-white/15',
                       )}
                     >
                       <button
@@ -373,7 +376,7 @@ export default function TestRunner() {
                       </button>
                       <button
                         type="button"
-                        className="rounded px-2 py-1 text-xs text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700"
+                        className="rounded px-2 py-1 text-xs text-muted dark:text-cream/55 hover:bg-cream-deep dark:hover:bg-white/15"
                         aria-label={`${struck ? 'Remove strikethrough from' : 'Strikethrough'} ${option}`}
                         onClick={() => toggleStrike(option)}
                       >
@@ -385,7 +388,7 @@ export default function TestRunner() {
               </div>
             ) : (
               <div className="mt-5">
-                <label htmlFor="answer-input" className="mb-1 block text-xs text-slate-500">
+                <label htmlFor="answer-input" className="mb-1 block text-xs text-muted dark:text-cream/55">
                   {question.type === 'grid-in' ? 'Enter a number only' : 'Type your answer'}
                 </label>
                 <Input
@@ -406,7 +409,7 @@ export default function TestRunner() {
               >
                 Previous
               </Button>
-              <span className="text-xs text-slate-500">{formatDuration(times[question.id] ?? 0)} on this question</span>
+              <span className="text-xs text-muted dark:text-cream/55">{formatDuration(times[question.id] ?? 0)} on this question</span>
               {questionIndex < questions.length - 1 ? (
                 <Button onClick={() => setQuestionIndex((i) => i + 1)}>Next</Button>
               ) : (
@@ -439,7 +442,7 @@ export default function TestRunner() {
                       'grid h-9 place-items-center rounded-lg border text-xs font-semibold',
                       index === questionIndex
                         ? 'border-brand-700 ring-2 ring-brand-600/30'
-                        : 'border-slate-200 dark:border-slate-700',
+                        : 'border-line dark:border-white/15',
                       itemAnswer?.value && 'bg-brand-600 text-white',
                       itemAnswer?.flagged && 'ring-2 ring-amber-400',
                     )}
@@ -449,10 +452,10 @@ export default function TestRunner() {
                 );
               })}
             </div>
-            <div className="mt-3 space-y-1 text-xs text-slate-500">
+            <div className="mt-3 space-y-1 text-xs text-muted dark:text-cream/55">
               <p>● Answered</p>
               <p>○ Not answered</p>
-              <p className="text-amber-600">Ring = flagged</p>
+              <p className="text-amber-700 dark:text-amber-300">Ring = flagged</p>
             </div>
           </Card>
 
@@ -469,14 +472,14 @@ export default function TestRunner() {
             </Card>
           )}
 
-          <Card className="p-4 text-xs text-slate-500">
+          <Card className="p-4 text-xs text-muted dark:text-cream/55">
             Answers save automatically. Refreshing this page will resume the test.
           </Card>
         </aside>
       </div>
 
       <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)} title="Submit this test?">
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-muted dark:text-cream/60">
           You answered {answeredCount} of {questions.length} questions. You cannot change answers after submitting.
         </p>
         <div className="mt-5 flex justify-end gap-2">
