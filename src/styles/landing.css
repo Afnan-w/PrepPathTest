@@ -1,101 +1,115 @@
-/* Scoped landing styles for PrepPathTest marketing page */
+/* Scoped landing styles for the PrepPathTest marketing page. */
 
 .pp-landing {
-  --pp-cream: #faf7f2;
-  --pp-cream-deep: #f3efe8;
-  --pp-ink: #14201e;
-  --pp-muted: #5a6664;
-  --pp-teal: #0f766e;
-  --pp-teal-dark: #0b5953;
-  --pp-teal-soft: #e5f2f0;
-  --pp-mint: #e7f3ee;
-  --pp-blush: #f8eae6;
-  --pp-butter: #f9f2dc;
-  --pp-lavender: #eeeaf6;
-  --pp-line: rgba(20, 32, 30, 0.11);
-  --pp-radius-card: 24px;
-  --pp-radius-panel: 32px;
-  --pp-radius-pill: 9999px;
-  --pp-shadow-soft: 0 18px 50px rgba(15, 23, 42, 0.08);
-  --pp-shadow-lift: 0 24px 70px rgba(15, 23, 42, 0.12);
-  background-color: var(--pp-cream);
+  --pp-primary: #d62839;
+  --pp-primary-dark: #b3121f;
+  --pp-dark: #0f0f0f;
+  --pp-cream: #fff8f0;
+  --pp-peach: #f3e3d2;
+  --pp-ink: #171210;
+  background-color: var(--pp-peach);
   color: var(--pp-ink);
   color-scheme: light;
 }
 
+.pp-landing ::selection {
+  background-color: var(--pp-primary);
+  color: #fff;
+}
+
 .pp-landing [id] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 7rem;
 }
 
-.pp-landing h1,
-.pp-landing h2,
-.pp-landing h3,
-.pp-landing .pp-serif {
-  font-family: 'Instrument Serif', Georgia, serif;
+/* Decorative patterns ------------------------------------------------------ */
+
+.pp-dots {
+  background-image: radial-gradient(currentColor 1.4px, transparent 1.4px);
+  background-size: 18px 18px;
 }
 
-.pp-landing,
-.pp-landing button,
-.pp-landing input,
-.pp-landing textarea,
-.pp-landing select {
-  font-family: 'Inter', 'Segoe UI', sans-serif;
+.pp-grid-lines {
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-.pp-noise::before {
+.pp-ray {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    rgb(255 255 255 / 0.12) 0deg 6deg,
+    transparent 6deg 18deg
+  );
+}
+
+.pp-noise::after {
   content: '';
   position: fixed;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0.08;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;
-  z-index: 0;
 }
 
-.pp-landing-shell {
-  position: relative;
-  z-index: 1;
+/* Type helpers ------------------------------------------------------------- */
+
+.pp-vertical {
+  writing-mode: vertical-rl;
 }
 
-.pp-glass {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: var(--pp-shadow-soft);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.pp-balance {
+  text-wrap: balance;
 }
 
-@media (max-width: 768px) {
-  .pp-glass {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+/* Motion ------------------------------------------------------------------ */
+
+.pp-marquee-track {
+  animation: pp-marquee 32s linear infinite;
+}
+
+.pp-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes pp-marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 
-.pp-pill {
-  border-radius: var(--pp-radius-pill);
+.pp-float {
+  animation: pp-float 7s ease-in-out infinite;
 }
 
-.pp-card {
-  border-radius: var(--pp-radius-card);
+.pp-float-delayed {
+  animation: pp-float 8s ease-in-out 1.2s infinite;
 }
 
-.pp-panel {
-  border-radius: var(--pp-radius-panel);
+@keyframes pp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
-.pp-orbit {
-  position: absolute;
-  border: 1.5px dashed rgba(15, 118, 110, 0.35);
-  border-radius: 9999px;
-  pointer-events: none;
+.pp-spin-slow {
+  animation: pp-spin 32s linear infinite;
 }
 
-.pp-hero-arc {
-  background: radial-gradient(circle at 30% 70%, var(--pp-mint) 0%, var(--pp-butter) 52%, transparent 72%);
+@keyframes pp-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
+
+/* Utilities --------------------------------------------------------------- */
 
 .pp-scrollbar-hide {
   -ms-overflow-style: none;
@@ -104,4 +118,13 @@
 
 .pp-scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-marquee-track,
+  .pp-float,
+  .pp-float-delayed,
+  .pp-spin-slow {
+    animation: none !important;
+  }
 }

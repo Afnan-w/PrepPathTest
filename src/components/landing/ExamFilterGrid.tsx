@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, Clock3, FileText } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clock3, FileText } from 'lucide-react';
 import { landingExamCards, landingMockTests, type LandingExamFilter } from '../../data/landing/mockTests';
 
 const filters: LandingExamFilter[] = ['All', 'IELTS', 'SAT', 'Reading', 'Listening', 'Math'];
@@ -11,86 +10,146 @@ export function ExamFilterGrid() {
 
   const filtered = useMemo(() => {
     if (active === 'All') return landingMockTests;
-    return landingMockTests.filter((t) => t.tags.includes(active));
+    return landingMockTests.filter((test) => test.tags.includes(active));
   }, [active]);
 
   return (
-    <section id="tests" className="px-4 py-16 sm:px-6 sm:py-24">
+    <section id="tests" aria-labelledby="tests-title" className="relative px-5 py-16 sm:px-10 sm:py-24 lg:px-14">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--pp-teal)]">Mock test library</p>
-          <h2 className="mt-4 text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-            Choose a test. <em className="font-normal italic text-[var(--pp-teal-dark)]">Start practicing.</em>
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[var(--pp-muted)] sm:text-lg">
-            Real PrepPathTest content with exam-style timing. Pick a full mock, section test, or drill.
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl" data-reveal>
+            <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3.5 py-1.5 font-accent text-[10px] font-bold uppercase tracking-[0.22em] text-primary shadow-xs">
+              Mock test library
+            </p>
+            <h2
+              id="tests-title"
+              className="pp-balance mt-5 font-display text-4xl font-extrabold leading-[0.98] tracking-tight text-ink sm:text-5xl"
+            >
+              Find your next <span className="text-primary">mock test.</span>
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
+            Real PrepPathTest content with exam-style timing. Pick a full mock, a section test, or a
+            quick drill — then get straight to work.
           </p>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filter mock tests">
-          {filters.map((f) => {
-            const selected = f === active;
+        <div
+          className="mt-8 inline-flex max-w-full flex-wrap items-center gap-1 rounded-[1.25rem] border border-line bg-white p-1.5 shadow-xs sm:rounded-full"
+          role="group"
+          aria-label="Filter mock tests"
+        >
+          {filters.map((filter) => {
+            const selected = filter === active;
             return (
               <button
-                key={f}
+                key={filter}
                 type="button"
-                onClick={() => setActive(f)}
+                onClick={() => setActive(filter)}
                 aria-pressed={selected}
                 className={[
-                  'rounded-[var(--pp-radius-pill)] px-4 py-2 text-sm font-medium transition',
+                  'rounded-full px-4 py-2 font-secondary text-xs font-bold transition-colors sm:text-sm',
                   selected
-                    ? 'bg-[var(--pp-ink)] text-white'
-                    : 'border border-[var(--pp-line)] bg-white/60 text-[var(--pp-muted)] hover:bg-white hover:text-[var(--pp-ink)]',
+                    ? 'bg-primary text-white shadow-sm'
+                    : 'text-muted hover:bg-cream-deep hover:text-ink',
                 ].join(' ')}
               >
-                {f}
+                {filter}
               </button>
             );
           })}
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((test, i) => (
-            <motion.article
-              key={test.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: Math.min(i * 0.04, 0.2) }}
-              className="pp-glass group flex flex-col rounded-[var(--pp-radius-card)] p-6"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span className="rounded-[var(--pp-radius-pill)] bg-[var(--pp-teal-soft)] px-3 py-1 text-xs font-medium text-[var(--pp-teal-dark)]">
-                  {test.section}
-                </span>
-                <span className="text-xs text-[var(--pp-muted)]">{test.difficulty}</span>
-              </div>
-              <h3 className="mt-4 text-2xl leading-tight tracking-tight text-[var(--pp-ink)]">{test.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--pp-muted)]">{test.description}</p>
-              <div className="mt-5 flex items-center gap-4 text-xs text-[var(--pp-muted)]">
-                <span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> {test.durationMinutes} min</span>
-                <span className="inline-flex items-center gap-1"><FileText className="h-3.5 w-3.5" /> {test.questionsCount} questions</span>
-              </div>
-              <Link
-                to={test.route}
-                className="mt-5 inline-flex items-center justify-center gap-2 rounded-[var(--pp-radius-pill)] bg-[var(--pp-ink)] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[var(--pp-teal-dark)]"
+        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((test) => {
+            const examLabel = test.exam.startsWith('ielts') ? 'IELTS' : 'Digital SAT';
+            return (
+              <article
+                key={test.id}
+                className="group flex flex-col rounded-[1.5rem] border border-line bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lift sm:p-6"
               >
-                Start test <ArrowRight className="h-4 w-4" />
-              </Link>
-              {/* TODO: if a landing card is not mapped to a real test, route to /tests and mark isMapped false. */}
-            </motion.article>
-          ))}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-primary-dark">
+                    {test.section}
+                  </span>
+                  <span className="rounded-full border border-line px-2.5 py-1 font-accent text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
+                    {test.difficulty}
+                  </span>
+                </div>
+
+                <p className="mt-5 font-accent text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
+                  {examLabel}
+                </p>
+                <h3 className="mt-1.5 font-display text-[1.4rem] font-bold leading-tight tracking-tight text-ink">
+                  {test.title}
+                </h3>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">{test.description}</p>
+
+                <div className="mt-5 flex items-center gap-4 border-t border-line pt-4 text-xs font-semibold text-muted">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock3 className="h-3.5 w-3.5 text-primary" />
+                    {test.durationMinutes} min
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <FileText className="h-3.5 w-3.5 text-primary" />
+                    {test.questionsCount} questions
+                  </span>
+                </div>
+
+                <Link
+                  to={test.route}
+                  className="mt-4 inline-flex items-center justify-between gap-2 rounded-full bg-ink px-4 py-2.5 font-secondary text-sm font-bold text-white transition-colors group-hover:bg-primary"
+                >
+                  Start test
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </article>
+            );
+          })}
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {landingExamCards.map((card) => (
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {landingExamCards.map((card, index) => (
             <Link
               key={card.key}
               to={card.route}
-              className="rounded-[var(--pp-radius-card)] border border-[var(--pp-line)] bg-white/45 p-5 transition hover:bg-white/70"
+              className={[
+                'group relative overflow-hidden rounded-[1.5rem] border p-6 transition-all duration-300 hover:-translate-y-1',
+                index === 0
+                  ? 'border-dark bg-dark text-cream'
+                  : 'border-primary bg-primary text-white',
+              ].join(' ')}
             >
-              <p className="text-sm font-semibold text-[var(--pp-ink)]">{card.title} guide</p>
-              <p className="mt-1 text-sm text-[var(--pp-muted)]">{card.body}</p>
+              <div className="relative flex items-start justify-between gap-6">
+                <div>
+                  <p
+                    className={[
+                      'font-accent text-[10px] font-bold uppercase tracking-[0.22em]',
+                      index === 0 ? 'text-cream/60' : 'text-white',
+                    ].join(' ')}
+                  >
+                    Exam guide
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight">
+                    {card.title}
+                  </h3>
+                  <p
+                    className={[
+                      'mt-2 max-w-sm text-sm leading-relaxed',
+                      index === 0 ? 'text-cream/75' : 'text-white',
+                    ].join(' ')}
+                  >
+                    {card.body}
+                  </p>
+                </div>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 transition-colors group-hover:bg-cream group-hover:text-ink">
+                  <ArrowUpRight className="h-5 w-5" />
+                </span>
+              </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-16 -right-12 h-40 w-40 rounded-full border-[20px] border-white/10"
+              />
             </Link>
           ))}
         </div>

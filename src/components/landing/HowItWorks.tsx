@@ -1,57 +1,77 @@
-import { motion } from 'framer-motion';
-import { ClipboardCheck, LineChart, PlayCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ClipboardCheck, LineChart, PlayCircle } from 'lucide-react';
 
 const steps = [
   {
     icon: PlayCircle,
     title: 'Pick a real mock test',
-    body: 'Choose IELTS or Digital SAT, then start a full mock, section, or quick drill.',
+    body: 'Choose IELTS or Digital SAT, then start a full mock, a section test, or a quick drill.',
   },
   {
     icon: ClipboardCheck,
     title: 'Practice with timing',
-    body: 'Answer in a calm, exam-style interface with realistic pacing and clear navigation.',
+    body: 'Answer in a calm, exam-style interface with realistic pacing and clear question navigation.',
   },
   {
     icon: LineChart,
     title: 'Review and improve',
-    body: 'Check results, understand mistakes, and focus your next session where it matters.',
+    body: 'Check results, understand every mistake, and focus your next session where it matters most.',
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how" className="px-4 py-16 sm:px-6 sm:py-24">
+    <section id="how" aria-labelledby="how-title" className="relative px-5 py-16 sm:px-10 sm:py-24 lg:px-14">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--pp-teal)]">How it works</p>
-          <h2 className="mt-4 text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-            Simple flow, <em className="font-normal italic text-[var(--pp-teal-dark)]">serious practice.</em>
-          </h2>
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl" data-reveal>
+            <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-3.5 py-1.5 font-accent text-[10px] font-bold uppercase tracking-[0.22em] text-primary shadow-xs">
+              How it works
+            </p>
+            <h2
+              id="how-title"
+              className="pp-balance mt-5 font-display text-4xl font-extrabold leading-[0.98] tracking-tight text-ink sm:text-5xl"
+            >
+              Three steps. <span className="text-primary">Zero friction.</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+              No setup maze. No 40-minute onboarding. Open a test and get into focused practice.
+            </p>
+          </div>
+          <Link
+            to="/tests"
+            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border-2 border-ink bg-transparent px-5 py-3 font-secondary text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-cream sm:self-auto"
+          >
+            Browse mock tests
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
 
-        <div className="relative mt-12 grid gap-6 md:grid-cols-3">
-          <div className="absolute left-[16%] right-[16%] top-10 hidden h-px bg-[linear-gradient(90deg,transparent,rgba(15,118,110,0.35),transparent)] md:block" aria-hidden="true" />
-          {steps.map((step, i) => {
+        <div className="relative mt-11 grid gap-4 md:grid-cols-3">
+          <div
+            aria-hidden="true"
+            className="absolute left-[16%] right-[16%] top-[52px] hidden border-t-2 border-dashed border-primary/25 md:block"
+          />
+          {steps.map((step, index) => {
             const Icon = step.icon;
             return (
-              <motion.article
+              <article
                 key={step.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.45, delay: i * 0.08 }}
-                className="relative rounded-[var(--pp-radius-card)] border border-[var(--pp-line)] bg-white/55 p-6"
+                className="group relative rounded-[1.5rem] border border-line bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lift sm:p-7"
               >
-                <div className="flex items-center gap-3">
-                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[var(--pp-teal-soft)] text-[var(--pp-teal-dark)]">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--pp-muted)]">Step {i + 1}</span>
+                <div className="flex items-center justify-between">
+                  <span className="relative z-10 grid h-14 w-14 place-items-center rounded-2xl bg-dark text-cream transition-colors duration-300 group-hover:bg-primary">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <span aria-hidden="true" className="font-display text-5xl font-extrabold leading-none tracking-tight text-cream-deep">
+                    0{index + 1}
+                  </span>
                 </div>
-                <h3 className="mt-5 text-2xl leading-tight tracking-tight">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--pp-muted)]">{step.body}</p>
-              </motion.article>
+                <h3 className="mt-6 font-display text-2xl font-bold leading-tight tracking-tight text-ink">
+                  {step.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">{step.body}</p>
+              </article>
             );
           })}
         </div>

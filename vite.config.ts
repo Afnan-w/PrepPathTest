@@ -23,8 +23,8 @@ export default defineConfig({
         name: appConfig.name,
         short_name: appConfig.name,
         description: appConfig.tagline,
-        theme_color: '#0f766e',
-        background_color: '#ffffff',
+        theme_color: '#D62839',
+        background_color: '#FFF8F0',
         display: 'standalone',
         start_url: '/',
         icons: [

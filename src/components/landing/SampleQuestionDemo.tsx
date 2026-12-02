@@ -47,6 +47,8 @@ const QUESTIONS: SampleQuestion[] = [
   },
 ];
 
+const optionLetters = ['A', 'B', 'C', 'D'];
+
 export function SampleQuestionDemo() {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -55,14 +57,15 @@ export function SampleQuestionDemo() {
   const question = QUESTIONS[index];
 
   useEffect(() => {
-    const onVisibility = () => setRunning(document.visibilityState === 'visible' && selected === null && secondsLeft > 0);
+    const onVisibility = () =>
+      setRunning(document.visibilityState === 'visible' && selected === null && secondsLeft > 0);
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, [selected, secondsLeft]);
 
   useEffect(() => {
     if (!running || selected !== null || secondsLeft <= 0) return;
-    const id = window.setInterval(() => setSecondsLeft((s) => s - 1), 1000);
+    const id = window.setInterval(() => setSecondsLeft((seconds) => seconds - 1), 1000);
     return () => window.clearInterval(id);
   }, [running, selected, secondsLeft]);
 
@@ -77,91 +80,169 @@ export function SampleQuestionDemo() {
   };
 
   return (
-    <section id="sample" className="px-4 py-16 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+    <section id="sample" aria-labelledby="sample-title" className="px-3 py-14 sm:px-5 sm:py-16">
+      <div className="relative overflow-hidden rounded-[2rem] bg-dark px-5 py-12 text-cream sm:rounded-[2.5rem] sm:px-10 sm:py-16 lg:px-12">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="pp-dots absolute -left-8 bottom-0 h-72 w-72 text-cream/20 opacity-20" />
+          <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary/25 blur-3xl" />
+          <span className="absolute right-6 top-6 hidden h-20 w-20 rounded-full border-[10px] border-white/10 lg:block" />
+        </div>
+
+        <div className="relative grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--pp-teal)]">60-second sample</p>
-            <h2 className="mt-4 text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-              Try a quick question, <em className="font-normal italic text-[var(--pp-teal-dark)]">no signup needed.</em>
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[var(--pp-muted)]">
-              A tiny preview of the calm, timed practice experience. Real tests include full sections, review, and detailed feedback.
+            <p className="inline-flex items-center gap-2.5 font-accent text-[11px] font-bold uppercase tracking-[0.24em] text-primary-bright">
+              <span className="h-px w-8 bg-primary" />
+              60-second sample
             </p>
-            <div className="mt-6 flex items-center gap-4">
-              <div className="relative grid h-20 w-20 place-items-center rounded-full bg-white/70 border border-[var(--pp-line)]">
+            <h2
+              id="sample-title"
+              className="pp-balance mt-5 font-display text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-5xl"
+            >
+              Try one question. <span className="text-primary">No signup.</span>
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-cream/65 sm:text-base">
+              A tiny taste of the timed practice experience. Real tests include full sections, review,
+              and detailed feedback on every answer.
+            </p>
+
+            <div className="mt-7 flex items-center gap-4">
+              <div className="relative grid h-24 w-24 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5">
                 <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-                  <path d="M18 2.0845a 15.9155 15.9155 0 0 1 0 31.831a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(20,32,30,0.12)" strokeWidth="2.2" />
-                  <path d="M18 2.0845a 15.9155 15.9155 0 0 1 0 31.831a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--pp-teal)" strokeWidth="2.2" strokeDasharray={`${progress}, 100`} strokeLinecap="round" />
+                  <path
+                    d="M18 2.0845a 15.9155 15.9155 0 0 1 0 31.831a 15.9155 15.9155 0 0 1 0 -31.831"
+                    fill="none"
+                    stroke="rgba(255,248,240,0.15)"
+                    strokeWidth="2.4"
+                  />
+                  <path
+                    d="M18 2.0845a 15.9155 15.9155 0 0 1 0 31.831a 15.9155 15.9155 0 0 1 0 -31.831"
+                    fill="none"
+                    stroke="#D62839"
+                    strokeWidth="2.4"
+                    strokeDasharray={`${progress}, 100`}
+                    strokeLinecap="round"
+                  />
                 </svg>
                 <div className="text-center">
-                  <div className="text-lg font-semibold text-[var(--pp-ink)]">{secondsLeft}</div>
-                  <div className="text-[10px] uppercase tracking-wider text-[var(--pp-muted)]">sec</div>
+                  <div className="font-display text-2xl font-extrabold leading-none text-cream">{secondsLeft}</div>
+                  <div className="mt-1 font-accent text-[9px] font-bold uppercase tracking-[0.18em] text-cream/50">
+                    sec
+                  </div>
                 </div>
               </div>
-              <div className="text-sm text-[var(--pp-muted)]">
-                <div className="inline-flex items-center gap-2 font-medium text-[var(--pp-ink)]"><Clock3 className="h-4 w-4 text-[var(--pp-teal)]" /> Timed practice preview</div>
-                <p>Timer pauses when the tab is hidden.</p>
+              <div className="text-sm text-cream/60">
+                <div className="inline-flex items-center gap-2 font-semibold text-cream">
+                  <Clock3 className="h-4 w-4 text-primary" />
+                  Timed practice preview
+                </div>
+                <p className="mt-1">The timer pauses when the tab is hidden.</p>
               </div>
             </div>
           </div>
 
-          <div className="pp-glass rounded-[var(--pp-radius-panel)] p-6 sm:p-8">
-            <div className="flex items-center justify-between gap-3">
-              <span className="rounded-[var(--pp-radius-pill)] bg-[var(--pp-teal-soft)] px-3 py-1 text-xs font-medium text-[var(--pp-teal-dark)]">{question.skill}</span>
-              <span className="text-xs text-[var(--pp-muted)]">Question {index + 1} / {QUESTIONS.length}</span>
+          <div className="rounded-[1.5rem] border border-white/15 bg-cream p-5 text-ink shadow-lift sm:p-7">
+            <div className="h-1.5 overflow-hidden rounded-full bg-cream-deep">
+              <div
+                className="h-full rounded-full bg-primary transition-[width] duration-500"
+                style={{ width: `${progress}%` }}
+              />
             </div>
-            <p className="mt-5 text-xl leading-relaxed text-[var(--pp-ink)]">{question.prompt}</p>
+
+            <div className="mt-5 flex items-center justify-between gap-3">
+              <span className="rounded-full bg-primary-soft px-3 py-1 font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-primary-dark">
+                {question.skill}
+              </span>
+              <span className="font-accent text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+                Question {index + 1} / {QUESTIONS.length}
+              </span>
+            </div>
+
+            <p className="mt-5 font-secondary text-lg font-semibold leading-relaxed text-ink sm:text-xl">
+              {question.prompt}
+            </p>
+
             <div className="mt-5 space-y-2">
-              {question.options.map((opt, i) => {
-                const isSelected = selected === i;
-                const isAnswer = selected !== null && i === question.answer;
+              {question.options.map((option, optionIndex) => {
+                const isSelected = selected === optionIndex;
+                const isAnswer = selected !== null && optionIndex === question.answer;
                 const isWrong = isSelected && !correct;
                 return (
                   <button
-                    key={opt}
+                    key={option}
                     type="button"
                     disabled={selected !== null}
-                    onClick={() => { setSelected(i); setRunning(false); }}
+                    onClick={() => {
+                      setSelected(optionIndex);
+                      setRunning(false);
+                    }}
                     className={[
-                      'w-full rounded-[16px] border px-4 py-3 text-left text-sm transition',
-                      isAnswer ? 'border-[rgba(15,118,110,0.35)] bg-[var(--pp-teal-soft)] text-[var(--pp-ink)]' : '',
-                      isWrong ? 'border-red-200 bg-red-50 text-red-900' : '',
-                      !isAnswer && !isWrong ? 'border-[var(--pp-line)] bg-white/60 hover:bg-white' : '',
+                      'flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left text-sm transition-colors',
+                      isAnswer
+                        ? 'border-2 border-[#2F7D5C] bg-[#EAF6EF] text-[#1E5A42]'
+                        : '',
+                      isWrong ? 'border-2 border-primary bg-primary-soft text-primary-dark' : '',
+                      !isAnswer && !isWrong
+                        ? 'border-line bg-white hover:border-primary/40 hover:bg-cream-deep/40'
+                        : '',
                       selected !== null ? 'cursor-default' : '',
                     ].join(' ')}
                   >
-                    {opt}
+                    <span
+                      className={[
+                        'mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full font-accent text-[10px] font-bold',
+                        isAnswer
+                          ? 'bg-[#2F7D5C] text-white'
+                          : isWrong
+                            ? 'bg-primary text-white'
+                            : 'bg-cream-deep text-muted',
+                      ].join(' ')}
+                    >
+                      {optionLetters[optionIndex]}
+                    </span>
+                    <span className="leading-relaxed">{option}</span>
                   </button>
                 );
               })}
             </div>
 
             {selected !== null && (
-              <div className={`mt-5 rounded-[16px] p-4 text-sm ${correct ? 'bg-[var(--pp-teal-soft)] text-[var(--pp-teal-dark)]' : 'bg-[#fff1ef] text-[#7a2e2e]'}`}>
-                <div className="flex items-center gap-2 font-medium">
+              <div
+                className={`mt-5 rounded-2xl p-4 text-sm ${
+                  correct ? 'bg-[#EAF6EF] text-[#1E5A42]' : 'bg-primary-soft text-primary-dark'
+                }`}
+              >
+                <div className="flex items-center gap-2 font-bold">
                   {correct ? <CheckCircle2 className="h-4 w-4" /> : <XCircle className="h-4 w-4" />}
-                  {correct ? 'Correct' : 'Not quite'}
+                  {correct ? 'Correct — nice work' : 'Not quite'}
                 </div>
-                <p className="mt-1 leading-relaxed">{question.explanation}</p>
-              </div>
-            )}
-            {secondsLeft <= 0 && selected === null && (
-              <div className="mt-5 rounded-[16px] bg-[#fff7e6] p-4 text-sm text-[#7a5a1a]">
-                Time&apos;s up. Try again or move to the next sample.
+                <p className="mt-1 leading-relaxed opacity-90">{question.explanation}</p>
               </div>
             )}
 
-            <div className="mt-6 flex flex-wrap gap-2">
-              <button type="button" onClick={() => reset(index)} className="inline-flex items-center gap-2 rounded-[var(--pp-radius-pill)] border border-[var(--pp-line)] bg-white/70 px-4 py-2 text-sm hover:bg-white">
-                <RotateCcw className="h-4 w-4" /> Reset
+            {secondsLeft <= 0 && selected === null && (
+              <div className="mt-5 rounded-2xl bg-[#FFF4DC] p-4 text-sm text-[#7A5A1A]">
+                Time&apos;s up. Reset the timer or try another sample question.
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => reset(index)}
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-xs font-bold text-ink transition-colors hover:border-primary/40 hover:bg-cream-deep"
+              >
+                <RotateCcw className="h-3.5 w-3.5" /> Reset
               </button>
-              {QUESTIONS.map((q, i) => (
+              {QUESTIONS.map((q, qIndex) => (
                 <button
                   key={q.id}
                   type="button"
-                  onClick={() => reset(i)}
-                  className={`rounded-[var(--pp-radius-pill)] px-3 py-2 text-xs font-medium ${i === index ? 'bg-[var(--pp-ink)] text-white' : 'bg-white/60 text-[var(--pp-muted)] hover:bg-white'}`}
+                  onClick={() => reset(qIndex)}
+                  className={`rounded-full px-3 py-2 font-accent text-[10px] font-bold uppercase tracking-[0.1em] transition-colors ${
+                    qIndex === index
+                      ? 'bg-ink text-white'
+                      : 'border border-line bg-white text-muted hover:bg-cream-deep hover:text-ink'
+                  }`}
                 >
                   {q.skill}
                 </button>

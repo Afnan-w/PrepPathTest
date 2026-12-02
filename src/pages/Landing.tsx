@@ -4,9 +4,10 @@ import '../styles/landing.css';
 import { useScrollReveal } from '../components/landing/useScrollReveal';
 import { LandingNav } from '../components/landing/LandingNav';
 import { Hero } from '../components/landing/Hero';
+import { WhyChooseUs } from '../components/landing/WhyChooseUs';
+import { ChooseYourPath } from '../components/landing/ChooseYourPath';
 import { ExamFilterGrid } from '../components/landing/ExamFilterGrid';
 import { SampleQuestionDemo } from '../components/landing/SampleQuestionDemo';
-import { FeaturesBento } from '../components/landing/FeaturesBento';
 import { ScoreDashboardPreview } from '../components/landing/ScoreDashboardPreview';
 import { HowItWorks } from '../components/landing/HowItWorks';
 import { Testimonials } from '../components/landing/Testimonials';
@@ -23,20 +24,25 @@ export default function Landing() {
       <div ref={root} className="pp-landing pp-noise min-h-screen">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[var(--pp-radius-pill)] focus:bg-[var(--pp-teal)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-dark focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream"
         >
           Skip to main content
         </a>
         <LandingNav />
-        <main id="main-content" className="pp-landing-shell">
+        <main id="main-content">
           <Hero />
-          <ExamFilterGrid />
-          <SampleQuestionDemo />
-          <FeaturesBento />
-          <ScoreDashboardPreview />
-          <HowItWorks />
-          <Testimonials />
-          <FAQ />
+          <div className="relative z-10 mx-auto -mt-8 max-w-[1500px] px-3 pb-3 sm:-mt-10 sm:px-5 sm:pb-5">
+            <div className="overflow-hidden rounded-[2rem] bg-cream shadow-lift sm:rounded-[2.75rem]">
+              <WhyChooseUs />
+              <ChooseYourPath />
+              <ExamFilterGrid />
+              <SampleQuestionDemo />
+              <ScoreDashboardPreview />
+              <HowItWorks />
+              <Testimonials />
+              <FAQ />
+            </div>
+          </div>
           <FinalCTA />
         </main>
         <LandingFooter />
