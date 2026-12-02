@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight, Github, Instagram, Mail } from 'lucide-react';
 import { appConfig } from '../../config/app.config';
 
 type FooterLink = { label: string; to?: string; href?: string };
@@ -43,8 +43,8 @@ export function LandingFooter() {
       </span>
 
       <div className="relative mx-auto max-w-6xl">
-        <div className="grid gap-10 pb-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
-          <div className="max-w-sm">
+        <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.15fr]">
+          <div className="max-w-sm sm:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-flex items-center gap-2.5" aria-label={`${appConfig.name} home`}>
               <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-cream/30 bg-primary font-display text-lg font-extrabold text-white">
                 P
@@ -94,6 +94,45 @@ export function LandingFooter() {
               </ul>
             </nav>
           ))}
+
+          <nav aria-label="Connect">
+            <p className="font-accent text-[10px] font-bold uppercase tracking-[0.22em] text-primary-bright">
+              Connect
+            </p>
+            <ul className="mt-4 space-y-2.5">
+              <li>
+                <a
+                  href={appConfig.links.email}
+                  className="group inline-flex items-center gap-2.5 text-sm font-medium text-cream/65 transition-colors hover:text-cream"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-primary-bright transition-colors group-hover:text-cream" />
+                  Email me
+                </a>
+              </li>
+              <li>
+                <a
+                  href={appConfig.links.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-2.5 text-sm font-medium text-cream/65 transition-colors hover:text-cream"
+                >
+                  <Instagram className="h-4 w-4 shrink-0 text-primary-bright transition-colors group-hover:text-cream" />
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a
+                  href={appConfig.links.githubProfile}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-2.5 text-sm font-medium text-cream/65 transition-colors hover:text-cream"
+                >
+                  <Github className="h-4 w-4 shrink-0 text-primary-bright transition-colors group-hover:text-cream" />
+                  GitHub
+                </a>
+              </li>
+            </ul>
+          </nav>
         </div>
 
         <div className="relative flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between">

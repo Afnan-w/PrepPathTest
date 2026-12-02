@@ -13,9 +13,12 @@ export const appConfig = {
   disclaimer:
     `${appName} is not affiliated with IELTS, the British Council, IDP, Cambridge, College Board, or the SAT. All scores shown are estimates, not official results.`,
   aiNotice: 'AI can be wrong. Always verify important feedback with official criteria.',
-  supportEmail: 'hello@preppathtest.example',
+  supportEmail: 'ox17afnan@gmail.com',
   links: {
     github: 'https://github.com/Afnan-w/PrepPathTest',
+    githubProfile: 'https://github.com/Afnan-w',
+    instagram: 'https://www.instagram.com/wamphead/',
+    email: 'mailto:ox17afnan@gmail.com',
   },
   exams: {
     'ielts-academic': { label: 'IELTS Academic', short: 'IELTS Ac.', scoreLabel: 'Band' },
