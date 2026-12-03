@@ -39,7 +39,7 @@ The repository is `https://github.com/Afnan-w/PrepPathTest`. Commit and push fro
    - For local development also add `http://localhost:5173` and `http://localhost:5173/**`. The `/**` form covers OAuth callbacks and any nested route; the plain URL is useful too, so keep both.
 4. Authentication → Providers:
    - Enable **Email**. With **Confirm email** off, signup signs the user in immediately. With it on, the signup screen shows a “check your email” message.
-   - Enable **Google** only after adding the callback URL Supabase shows into Google Cloud Console. Supabase stores the Google client secret; never put it in this repo.
+   - Google OAuth is not used by the app. Authentication is email/password plus local guest mode.
 5. Storage → create a bucket named `audio` (private) if you want admin-uploaded listening audio.
 6. Install the Supabase CLI locally, then:
 

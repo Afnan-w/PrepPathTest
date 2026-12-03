@@ -5,7 +5,7 @@ import { appConfig } from '../config/app.config';
 import { Badge, Button, Card, Input, SectionHeading } from '../components/ui';
 
 export default function Auth() {
-  const { signIn, signUp, signInWithGoogle, continueAsGuest, user } = useAuth();
+  const { signIn, signUp, continueAsGuest, user } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState<'in' | 'up'>('in');
   const [email, setEmail] = useState('');
@@ -83,17 +83,6 @@ export default function Auth() {
           <span className="h-px flex-1 bg-cream-deep dark:bg-white/15" /> or{' '}
           <span className="h-px flex-1 bg-cream-deep dark:bg-white/15" />
         </div>
-        <Button
-          variant="secondary"
-          className="w-full"
-          onClick={() =>
-            void signInWithGoogle()
-              .then(() => navigate('/onboarding'))
-              .catch((err: Error) => setError(err.message))
-          }
-        >
-          Continue with Google
-        </Button>
         <Button
           variant="ghost"
           className="w-full"

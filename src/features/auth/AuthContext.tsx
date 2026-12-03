@@ -20,7 +20,6 @@ interface AuthValue {
   signIn: (email: string, password: string) => Promise<void>;
   /** Returns true when Supabase requires the user to confirm their email first. */
   signUp: (email: string, password: string) => Promise<boolean>;
-  signInWithGoogle: () => Promise<void>;
   continueAsGuest: () => void;
   signOut: () => Promise<void>;
 }
@@ -141,18 +140,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [persistLocal],
   );
 
-  const signInWithGoogle = useCallback(async () => {
-    if (!supabase) {
-      persistLocal({ id: uid('user'), email: 'demo@preppath.local', isGuest: false });
-      return;
-    }
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: window.location.origin + '/dashboard' },
-    });
-    if (error) throw new Error(error.message);
-  }, [persistLocal]);
-
   const continueAsGuest = useCallback(() => {
     if (supabase) void supabase.auth.signOut();
     persistLocal({ id: `guest_${uid('user')}`, email: null, isGuest: true });
@@ -164,8 +151,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [persistLocal]);
 
   const value = useMemo(
-    () => ({ user, loading, signIn, signUp, signInWithGoogle, continueAsGuest, signOut }),
-    [user, loading, signIn, signUp, signInWithGoogle, continueAsGuest, signOut],
+    () => ({ user, loading, signIn, signUp, continueAsGuest, signOut }),
+    [user, loading, signIn, signUp, continueAsGuest, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

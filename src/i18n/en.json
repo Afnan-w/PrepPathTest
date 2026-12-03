@@ -2,7 +2,7 @@
   "app": { "name": "{{appName}}", "tagline": "Practice smarter. Score higher." },
   "nav": { "dashboard": "Dashboard", "tests": "Mock tests", "trainer": "Trainer", "notebook": "Notebook", "writing": "Writing", "speaking": "Speaking", "tutor": "Ask the Tutor", "admin": "Admin" },
   "common": { "start": "Get started", "continue": "Continue", "save": "Save", "cancel": "Cancel", "loading": "Loading…", "minutes": "min", "estimate": "Estimate", "aiNotice": "AI can be wrong. Always verify important feedback." },
-  "auth": { "title": "Welcome to {{appName}}", "email": "Email", "password": "Password", "signIn": "Sign in", "signUp": "Create account", "google": "Continue with Google", "guest": "Continue as guest", "guestNote": "Guest progress is saved on this device. Sign up to sync it everywhere." },
+  "auth": { "title": "Welcome to {{appName}}", "email": "Email", "password": "Password", "signIn": "Sign in", "signUp": "Create account", "guest": "Continue as guest", "guestNote": "Guest progress is saved on this device. Sign up to sync it everywhere." },
   "onboarding": { "title": "Set up your plan", "exam": "Choose your exam", "target": "Target score", "date": "Exam date", "level": "Current level", "time": "Daily study time" },
   "dashboard": { "title": "Your dashboard", "streak": "Day streak", "goal": "Daily goal", "predicted": "Predicted score", "target": "Target" },
   "tests": { "title": "Mock tests & drills", "start": "Start test", "flag": "Flag", "strikethrough": "Strikethrough", "timeLeft": "Time left", "submit": "Submit test" },
