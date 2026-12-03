@@ -195,5 +195,305 @@
         "durationSec": 600
       }
     ]
+  },
+  {
+    "id": "ielts-academic-reading-full",
+    "title": "IELTS Academic Reading — Full Practice",
+    "exam": "ielts-academic",
+    "mode": "full",
+    "description": "Three original passages and nineteen questions under a 60-minute timer.",
+    "totalDurationSec": 3600,
+    "sections": [
+      {
+        "id": "iar-full-p1",
+        "label": "Passage 1",
+        "section": "reading",
+        "questionIds": ["ir1", "ir2", "ir3", "ir4", "ir5", "ir6"],
+        "durationSec": 1200,
+        "instructions": "Read the passage and answer questions 1–6."
+      },
+      {
+        "id": "iar-full-p2",
+        "label": "Passage 2",
+        "section": "reading",
+        "questionIds": ["ir13", "ir14", "ir15", "ir16", "ir17", "ir18", "ir19"],
+        "durationSec": 1200,
+        "instructions": "Read the passage and answer questions 7–13."
+      },
+      {
+        "id": "iar-full-p3",
+        "label": "Passage 3",
+        "section": "reading",
+        "questionIds": ["ir20", "ir21", "ir22", "ir23", "ir24", "ir25"],
+        "durationSec": 1200,
+        "instructions": "Read the passage and answer questions 14–19."
+      }
+    ]
+  },
+  {
+    "id": "ielts-academic-listening-full",
+    "title": "IELTS Listening — Full Practice",
+    "exam": "ielts-academic",
+    "mode": "full",
+    "description": "Two original listening sections with scripts and twelve questions.",
+    "totalDurationSec": 1800,
+    "sections": [
+      {
+        "id": "ial-full-s1",
+        "label": "Section 1",
+        "section": "listening",
+        "questionIds": ["il1", "il2", "il3", "il4", "il5", "il6"],
+        "durationSec": 900,
+        "instructions": "Listen to the community centre announcement and answer questions 1–6."
+      },
+      {
+        "id": "ial-full-s2",
+        "label": "Section 2",
+        "section": "listening",
+        "questionIds": ["il7", "il8", "il9", "il10", "il11", "il12"],
+        "durationSec": 900,
+        "instructions": "Listen to the nature reserve guide and answer questions 7–12."
+      }
+    ]
+  },
+  {
+    "id": "ielts-general-reading-full",
+    "title": "IELTS General Reading — Full Practice",
+    "exam": "ielts-general",
+    "mode": "full",
+    "description": "Two everyday reading passages with twelve questions and a 60-minute limit.",
+    "totalDurationSec": 3600,
+    "sections": [
+      {
+        "id": "igr-full-s1",
+        "label": "Section 1",
+        "section": "reading",
+        "questionIds": ["ig1", "ig2", "ig3", "ig4", "ig5", "ig6"],
+        "durationSec": 1800,
+        "instructions": "Read the library notice and answer questions 1–6."
+      },
+      {
+        "id": "igr-full-s2",
+        "label": "Section 2",
+        "section": "reading",
+        "questionIds": ["ig7", "ig8", "ig9", "ig10", "ig11", "ig12"],
+        "durationSec": 1800,
+        "instructions": "Read the workplace email and answer questions 7–12."
+      }
+    ]
+  },
+  {
+    "id": "ielts-general-listening-full",
+    "title": "IELTS General Listening — Full Practice",
+    "exam": "ielts-general",
+    "mode": "full",
+    "description": "Two original listening sections focused on practical everyday details.",
+    "totalDurationSec": 1800,
+    "sections": [
+      {
+        "id": "igl-full-s1",
+        "label": "Section 1",
+        "section": "listening",
+        "questionIds": ["il1", "il2", "il3", "il4", "il5", "il6"],
+        "durationSec": 900,
+        "instructions": "Listen to the community centre announcement and answer questions 1–6."
+      },
+      {
+        "id": "igl-full-s2",
+        "label": "Section 2",
+        "section": "listening",
+        "questionIds": ["il7", "il8", "il9", "il10", "il11", "il12"],
+        "durationSec": 900,
+        "instructions": "Listen to the nature reserve guide and answer questions 7–12."
+      }
+    ]
+  },
+  {
+    "id": "ielts-tfng-drill",
+    "title": "IELTS Reading — True / False / Not Given Drill",
+    "exam": "ielts-academic",
+    "mode": "drill",
+    "description": "Eight statements to sharpen your True / False / Not Given decisions.",
+    "totalDurationSec": 600,
+    "sections": [
+      {
+        "id": "itfng-drill",
+        "label": "TFNG drill",
+        "section": "reading",
+        "questionIds": ["ir1", "ir2", "ir7", "ir8", "ir13", "ir14", "ir20", "ir21"],
+        "durationSec": 600
+      }
+    ]
+  },
+  {
+    "id": "ielts-listening-detail-drill",
+    "title": "IELTS Listening — Numbers & Details Drill",
+    "exam": "ielts-general",
+    "mode": "drill",
+    "description": "Short listening drill for times, numbers, rooms and instructions.",
+    "totalDurationSec": 600,
+    "sections": [
+      {
+        "id": "ild-detail-drill",
+        "label": "Detail drill",
+        "section": "listening",
+        "questionIds": ["il1", "il3", "il6", "il7", "il11", "il12"],
+        "durationSec": 600
+      }
+    ]
+  },
+  {
+    "id": "sat-rw-practice-full",
+    "title": "Digital SAT — Reading & Writing Practice",
+    "exam": "sat",
+    "mode": "full",
+    "description": "Adaptive two-module Reading & Writing practice with vocabulary, evidence and expression questions.",
+    "totalDurationSec": 1920,
+    "sections": [
+      {
+        "id": "sat-rwp-m1",
+        "label": "Module 1",
+        "section": "rw",
+        "questionIds": ["rw11", "rw12", "rw13", "rw14", "rw15", "rw16", "rw17"],
+        "durationSec": 960,
+        "instructions": "Answer all questions in Module 1. Your performance determines Module 2."
+      }
+    ],
+    "adaptive": {
+      "firstSectionId": "sat-rwp-m1",
+      "rules": [
+        { "minAccuracy": 70, "nextTestId": "sat-rw-m2-practice-harder" },
+        { "minAccuracy": 0, "nextTestId": "sat-rw-m2-practice-easier" }
+      ],
+      "fallbackTestId": "sat-rw-m2-practice-easier"
+    }
+  },
+  {
+    "id": "sat-rw-m2-practice-easier",
+    "title": "Digital SAT — RW Practice Module 2 (Standard)",
+    "exam": "sat",
+    "mode": "section",
+    "description": "Second Reading & Writing practice module for a standard first-module result.",
+    "totalDurationSec": 960,
+    "sections": [
+      {
+        "id": "sat-rwp-m2e",
+        "label": "Module 2",
+        "section": "rw",
+        "questionIds": ["rw19", "rw20", "rw21", "rw22", "rw23", "rw24", "rw25"],
+        "durationSec": 960
+      }
+    ]
+  },
+  {
+    "id": "sat-rw-m2-practice-harder",
+    "title": "Digital SAT — RW Practice Module 2 (Challenging)",
+    "exam": "sat",
+    "mode": "section",
+    "description": "Second Reading & Writing practice module for a strong first-module result.",
+    "totalDurationSec": 960,
+    "sections": [
+      {
+        "id": "sat-rwp-m2h",
+        "label": "Module 2",
+        "section": "rw",
+        "questionIds": ["rw11", "rw13", "rw15", "rw16", "rw20", "rw23", "rw24"],
+        "durationSec": 960
+      }
+    ]
+  },
+  {
+    "id": "sat-math-practice-full",
+    "title": "Digital SAT — Math Practice",
+    "exam": "sat",
+    "mode": "full",
+    "description": "Adaptive two-module Math practice covering algebra, data, geometry and functions.",
+    "totalDurationSec": 1920,
+    "sections": [
+      {
+        "id": "sat-mp-m1",
+        "label": "Module 1",
+        "section": "math",
+        "questionIds": ["m9", "m10", "m11", "m12", "m13"],
+        "durationSec": 960,
+        "instructions": "Calculator allowed. Enter grid-in answers as numbers only."
+      }
+    ],
+    "adaptive": {
+      "firstSectionId": "sat-mp-m1",
+      "rules": [
+        { "minAccuracy": 70, "nextTestId": "sat-math-m2-practice-harder" },
+        { "minAccuracy": 0, "nextTestId": "sat-math-m2-practice-easier" }
+      ],
+      "fallbackTestId": "sat-math-m2-practice-easier"
+    }
+  },
+  {
+    "id": "sat-math-m2-practice-easier",
+    "title": "Digital SAT — Math Practice Module 2 (Standard)",
+    "exam": "sat",
+    "mode": "section",
+    "description": "Second Math practice module after a standard first-module result.",
+    "totalDurationSec": 960,
+    "sections": [
+      {
+        "id": "sat-mp-m2e",
+        "label": "Module 2",
+        "section": "math",
+        "questionIds": ["m9", "m10", "m12", "m14", "m15"],
+        "durationSec": 960
+      }
+    ]
+  },
+  {
+    "id": "sat-math-m2-practice-harder",
+    "title": "Digital SAT — Math Practice Module 2 (Challenging)",
+    "exam": "sat",
+    "mode": "section",
+    "description": "Second Math practice module after a strong first-module result.",
+    "totalDurationSec": 960,
+    "sections": [
+      {
+        "id": "sat-mp-m2h",
+        "label": "Module 2",
+        "section": "math",
+        "questionIds": ["m11", "m13", "m16", "m18", "m20"],
+        "durationSec": 960
+      }
+    ]
+  },
+  {
+    "id": "sat-rw-strategy-drill",
+    "title": "SAT Reading & Writing — Strategy Drill",
+    "exam": "sat",
+    "mode": "drill",
+    "description": "Six quick questions on transitions, evidence, punctuation and rhetoric.",
+    "totalDurationSec": 600,
+    "sections": [
+      {
+        "id": "sat-rws-drill",
+        "label": "Strategy drill",
+        "section": "rw",
+        "questionIds": ["rw4", "rw8", "rw14", "rw17", "rw22", "rw25"],
+        "durationSec": 600
+      }
+    ]
+  },
+  {
+    "id": "sat-math-algebra-drill",
+    "title": "SAT Math — Algebra & Data Drill",
+    "exam": "sat",
+    "mode": "drill",
+    "description": "Seven questions on linear equations, ratios, percentages, functions and slope.",
+    "totalDurationSec": 600,
+    "sections": [
+      {
+        "id": "sat-mad-drill",
+        "label": "Algebra drill",
+        "section": "math",
+        "questionIds": ["m1", "m6", "m9", "m10", "m12", "m16", "m18"],
+        "durationSec": 600
+      }
+    ]
   }
 ]

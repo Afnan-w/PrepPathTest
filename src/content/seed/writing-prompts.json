@@ -22,5 +22,29 @@
     "exam": "ielts-general",
     "task": "task2",
     "prompt": "In many countries, people increasingly use translation apps instead of learning a second language. Do the advantages of this trend outweigh the disadvantages? Write at least 250 words."
+  },
+  {
+    "id": "w-academic-task1-travel",
+    "exam": "ielts-academic",
+    "task": "task1",
+    "prompt": "The table below shows the percentage of households using four ways to travel to work in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Data: Car 55% / 48%; Bus 20% / 22%; Cycling 10% / 18%; Walking 15% / 12%. Write at least 150 words."
+  },
+  {
+    "id": "w-general-task1-course",
+    "exam": "ielts-general",
+    "task": "task1",
+    "prompt": "You were unable to attend the first two classes of an evening course you paid for. Write a letter to the course tutor. In your letter: explain why you missed the classes; apologise for not informing them earlier; ask how you can catch up. Write at least 150 words."
+  },
+  {
+    "id": "w-task2-environment",
+    "exam": "ielts-academic",
+    "task": "task2",
+    "prompt": "Some people believe that individual actions, such as recycling and using less energy, can do little to reduce climate change, and that only governments and large companies can make a real difference. To what extent do you agree or disagree? Write at least 250 words."
+  },
+  {
+    "id": "w-task2-work",
+    "exam": "ielts-general",
+    "task": "task2",
+    "prompt": "Many companies now allow employees to work from home for part of the week. Do the advantages of this trend outweigh the disadvantages? Write at least 250 words."
   }
 ]

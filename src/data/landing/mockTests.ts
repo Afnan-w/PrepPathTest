@@ -57,12 +57,16 @@ function tagsFor(test: TestDefinition): LandingExamFilter[] {
 }
 
 const preferredIds = [
+  'ielts-academic-reading-full',
+  'ielts-academic-listening-full',
+  'ielts-general-reading-full',
+  'sat-rw-practice-full',
+  'sat-math-practice-full',
   'ielts-reading-section',
-  'ielts-listening-section',
-  'ielts-reading-drill',
   'sat-rw-full',
   'sat-math-full',
-  'sat-rw-m2-harder',
+  'sat-quick-drill',
+  'sat-math-algebra-drill',
 ];
 
 const selected = preferredIds

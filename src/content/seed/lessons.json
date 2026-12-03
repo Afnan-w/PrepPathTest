@@ -110,5 +110,187 @@
       "Use the built-in calculator for arithmetic, but set up the algebra first.",
       "Check whether the question asks for x, y, or an expression such as 2x."
     ]
+  },
+  {
+    "id": "l-ielts-matching-headings",
+    "exam": "ielts-academic",
+    "section": "reading",
+    "title": "Matching headings without losing time",
+    "summary": "Find the paragraph's job, not its topic words.",
+    "minutes": 6,
+    "body": [
+      "Read the headings first and group them by meaning; several will describe similar ideas on purpose.",
+      "For each paragraph, read the first and last sentences closely, then skim the middle for a shift in focus.",
+      "Choose a heading that covers the whole paragraph, not one striking detail.",
+      "Cross out a heading once you are confident. If two paragraphs seem to share a heading, one of your choices is probably too narrow."
+    ]
+  },
+  {
+    "id": "l-ielts-map-labelling",
+    "exam": "ielts-general",
+    "section": "listening",
+    "title": "Listening: maps, diagrams and directions",
+    "summary": "Orient yourself before the speaker starts moving.",
+    "minutes": 5,
+    "body": [
+      "Before the audio begins, find the entrance, the compass direction and any labelled landmarks on the map.",
+      "Trace the route with your finger as you listen. Direction words such as 'opposite', 'beyond' and 'just past' are more useful than exact street names.",
+      "Watch for corrections: speakers often say 'actually, it is the second turning' after giving a wrong detail.",
+      "If you lose the route, rejoin at the next clear landmark instead of replaying the whole description in your head."
+    ]
+  },
+  {
+    "id": "l-ielts-task1-overview",
+    "exam": "ielts-academic",
+    "section": "writing",
+    "title": "Writing Task 1: selecting the main features",
+    "summary": "Choose two or three trends, then support them with data.",
+    "minutes": 6,
+    "body": [
+      "Spend the first two minutes identifying the biggest changes, the highest and lowest values, and any crossing points.",
+      "Write an introduction that paraphrases the task, then a clear overview beginning 'Overall, …'.",
+      "Use body paragraphs for groups of data, not for a list of every number.",
+      "Compare figures with language such as 'twice as high as', 'rose steadily' and 'remained stable'. Save one minute to check plurals and past tense."
+    ]
+  },
+  {
+    "id": "l-ielts-speaking-part3",
+    "exam": "ielts-academic",
+    "section": "speaking",
+    "title": "Speaking Part 3: extending abstract answers",
+    "summary": "Answer, explain, then give an example or a contrast.",
+    "minutes": 5,
+    "body": [
+      "Start with a direct answer of one or two sentences. Do not wait for the examiner to rescue you.",
+      "Add a reason with 'because' or 'the main reason is'. Then extend with an example from your country or your own experience.",
+      "Use contrast language such as 'on the other hand' and 'whereas' to show range.",
+      "If you are unsure, say 'It depends on…' and explain two cases. This is better than a long pause or a one-word answer."
+    ]
+  },
+  {
+    "id": "l-ielts-general-letters",
+    "exam": "ielts-general",
+    "section": "writing",
+    "title": "General Training letters: tone and purpose",
+    "summary": "Match formality to the reader and cover every bullet point.",
+    "minutes": 6,
+    "body": [
+      "Decide whether the letter is formal, semi-formal or informal before you write the greeting.",
+      "Open with a clear purpose: 'I am writing to apologise for…' or 'I would like to ask about…'.",
+      "Address each bullet point in its own short paragraph so the examiner can see that nothing is missing.",
+      "Close with an appropriate action or request. Sign off with 'Yours sincerely' for a named formal reader and 'Best wishes' for a friend."
+    ]
+  },
+  {
+    "id": "l-ielts-skim-scan",
+    "exam": "ielts-academic",
+    "section": "reading",
+    "title": "Skimming and scanning under time pressure",
+    "summary": "Two speeds for two different jobs.",
+    "minutes": 5,
+    "body": [
+      "Skim a passage in 60–90 seconds: read the title, first sentence of each paragraph and the conclusion.",
+      "Scan when a question contains a name, date, number or capitalised term. Move your eyes quickly and stop only at the match.",
+      "Do not read every word twice. If a question is taking too long, flag it and return after the easier items.",
+      "Keep a mental map of where each paragraph sits so you can return without rereading the whole text."
+    ]
+  },
+  {
+    "id": "l-ielts-listening-numbers",
+    "exam": "ielts-general",
+    "section": "listening",
+    "title": "Listening: numbers, dates and spelling",
+    "summary": "Predict the answer type and write it immediately.",
+    "minutes": 4,
+    "body": [
+      "Before the audio starts, label each gap as a time, price, date, name or plural noun.",
+      "Write the answer as you hear it; waiting to check the whole sentence usually means losing the next detail.",
+      "Watch for 'teen' and 'ty', and for dates spoken in British order such as 'the third of June'.",
+      "Copy names letter by letter and check the word limit. A correct idea with the wrong spelling may score zero."
+    ]
+  },
+  {
+    "id": "l-sat-transitions",
+    "exam": "sat",
+    "section": "rw",
+    "title": "SAT transitions: logic before grammar",
+    "summary": "Name the relationship, then choose the word.",
+    "minutes": 5,
+    "body": [
+      "Cover the transition choices and read the two sentences. Decide whether the relationship is addition, contrast, cause, example or sequence.",
+      "Contrast words include 'however', 'nevertheless' and 'by contrast'. Do not choose one just because it sounds formal.",
+      "Check punctuation: a transition at the start of a sentence is usually followed by a comma.",
+      "Predict your own transition before looking at the options. This prevents attractive but wrong choices from pulling you away."
+    ]
+  },
+  {
+    "id": "l-sat-evidence",
+    "exam": "sat",
+    "section": "rw",
+    "title": "Command of evidence: prove the answer",
+    "summary": "The best evidence directly supports the claim.",
+    "minutes": 5,
+    "body": [
+      "For paired questions, answer the first question in your own words before reading the evidence choices.",
+      "The correct evidence must mention the specific claim, not just the general topic.",
+      "Eliminate choices that are true in the passage but do not support the answer you selected.",
+      "If two choices seem plausible, ask which one a sceptical reader would accept as proof."
+    ]
+  },
+  {
+    "id": "l-sat-punctuation",
+    "exam": "sat",
+    "section": "rw",
+    "title": "SAT punctuation: clauses, commas and colons",
+    "summary": "Identify the clause boundaries first.",
+    "minutes": 5,
+    "body": [
+      "Find the subject and verb on each side of the punctuation. Two complete sentences need a full stop, a semicolon or a comma plus a conjunction.",
+      "A comma alone cannot join two independent clauses. This is the most common trap.",
+      "Use a colon only after a complete sentence, and make sure what follows explains or lists.",
+      "Do not place a comma immediately after 'and', 'but' or 'because' when it joins a clause."
+    ]
+  },
+  {
+    "id": "l-sat-linear-word-problems",
+    "exam": "sat",
+    "section": "math",
+    "title": "Linear word problems: build the equation",
+    "summary": "Translate the story one quantity at a time.",
+    "minutes": 6,
+    "body": [
+      "Define the variable in words first: let x be the number of adult tickets, for example.",
+      "Translate each sentence into a piece of the equation. Look for fixed fees, rates and totals.",
+      "Check units before solving. Minutes and hours, or cents and dollars, are a common source of errors.",
+      "After solving, reread the question. It may ask for a total, a difference or a value after a change, not just x."
+    ]
+  },
+  {
+    "id": "l-sat-quadratics",
+    "exam": "sat",
+    "section": "math",
+    "title": "Quadratics: factoring, roots and the vertex",
+    "summary": "Choose the fastest form for the question.",
+    "minutes": 6,
+    "body": [
+      "For roots, try factoring first: find two numbers that multiply to c and add to b.",
+      "If factoring is slow, use the quadratic formula. Keep the discriminant b² − 4ac to judge how many real solutions exist.",
+      "For maximum or minimum values, use vertex form or x = −b/(2a).",
+      "Substitute your answer back into the original equation, especially when the question involves a real-world quantity that cannot be negative."
+    ]
+  },
+  {
+    "id": "l-sat-data",
+    "exam": "sat",
+    "section": "math",
+    "title": "Data and statistics: mean, percent and tables",
+    "summary": "Read the labels before you calculate.",
+    "minutes": 5,
+    "body": [
+      "Check whether a table shows counts, percentages or rates. Mixing them is a common error.",
+      "Mean equals sum divided by count. If you know the mean and count, multiply to recover the sum.",
+      "For percentage change, divide the change by the original value, not by the new value.",
+      "When a question says 'of the total' or 'of the remaining', write the denominator explicitly before computing."
+    ]
   }
 ]

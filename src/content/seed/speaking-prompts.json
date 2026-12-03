@@ -4,5 +4,11 @@
   { "id": "sp2-place", "part": 2, "prompt": "Describe a quiet place where you like to spend time. You should say: where it is, how you found it, what you do there, and explain why it is special to you." },
   { "id": "sp2-skill", "part": 2, "prompt": "Describe a skill you would like to learn. You should say: what the skill is, why you want to learn it, how you would learn it, and how useful it would be." },
   { "id": "sp3-technology", "part": 3, "prompt": "How has technology changed the way people learn languages? Do you think this is mostly positive?" },
-  { "id": "sp3-community", "part": 3, "prompt": "Why do some communities organise shared gardens? What problems can they cause?" }
+  { "id": "sp3-community", "part": 3, "prompt": "Why do some communities organise shared gardens? What problems can they cause?" },
+  { "id": "sp1-food", "part": 1, "prompt": "What kind of food do you enjoy most, and has your taste changed in recent years?" },
+  { "id": "sp1-weekend", "part": 1, "prompt": "How do you usually spend your weekends? Is there anything you would like to do more often?" },
+  { "id": "sp2-person", "part": 2, "prompt": "Describe a person who has influenced you. You should say: who the person is, how you know them, what they did, and explain why their influence matters to you." },
+  { "id": "sp2-event", "part": 2, "prompt": "Describe a memorable event you attended. You should say: what the event was, when and where it happened, who you went with, and explain why you still remember it." },
+  { "id": "sp3-education", "part": 3, "prompt": "Should schools teach practical skills such as budgeting and cooking? What are the benefits and drawbacks?" },
+  { "id": "sp3-environment", "part": 3, "prompt": "Why do some people ignore environmental advice? How can governments encourage better habits?" }
 ]
