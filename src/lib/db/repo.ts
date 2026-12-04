@@ -164,16 +164,5 @@ export const repo = {
     await db.drafts.update(id, { status });
   },
 
-  async addChatMessage(message: {
-    role: 'user' | 'assistant';
-    content: string;
-    questionId?: string;
-  }) {
-    const row = { ...message, id: uid('msg'), createdAt: Date.now() };
-    await db.chat.put(row);
-    return row;
-  },
-  listChatMessages() {
-    return db.chat.orderBy('createdAt').toArray();
-  },
+
 };

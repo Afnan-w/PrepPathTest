@@ -200,14 +200,6 @@ export interface ContentDraft {
   createdAt: number;
 }
 
-export interface ChatMessage {
-  id: string;
-  role: 'user' | 'assistant';
-  content: string;
-  questionId?: string;
-  createdAt: number;
-}
-
 export interface LearningLesson {
   id: string;
   exam: ExamId;

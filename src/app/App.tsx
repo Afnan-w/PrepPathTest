@@ -17,7 +17,6 @@ const Trainer = lazy(() => import('../pages/Trainer'));
 const Notebook = lazy(() => import('../pages/Notebook'));
 const Writing = lazy(() => import('../pages/Writing'));
 const Speaking = lazy(() => import('../pages/Speaking'));
-const Tutor = lazy(() => import('../pages/Tutor'));
 const Admin = lazy(() => import('../pages/Admin'));
 const NotFound = lazy(() => import('../pages/NotFound'));
 
@@ -41,7 +40,6 @@ export function App() {
           <Route path="notebook" element={<Notebook />} />
           <Route path="writing" element={<Writing />} />
           <Route path="speaking" element={<Speaking />} />
-          <Route path="tutor" element={<Tutor />} />
           <Route path="admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Route>

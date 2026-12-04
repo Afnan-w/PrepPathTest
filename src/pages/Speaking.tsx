@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, Mic, Square, Timer, Volume2 } from 'lucide-react';
+import { Bot, Mic, Square, Timer, Upload, Volume2, X } from 'lucide-react';
 import { appConfig } from '../config/app.config';
 import { evaluateSpeaking, type SpeakingEvaluation } from '../lib/ai/evaluators';
 import { getSpeakingPrompts } from '../lib/content';
@@ -27,6 +27,7 @@ interface RecognitionInstance {
   onerror: (() => void) | null;
 }
 type RecognitionConstructor = new () => RecognitionInstance;
+type Phase = 'idle' | 'prep' | 'speak' | 'done';
 
 function getRecognition(): RecognitionConstructor | null {
   const scope = window as unknown as {
@@ -42,37 +43,74 @@ export default function Speaking() {
   const [transcript, setTranscript] = useState('');
   const [listening, setListening] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const [phase, setPhase] = useState<'idle' | 'prep' | 'speak' | 'done'>('idle');
+  const [phase, setPhase] = useState<Phase>('idle');
   const [phaseRemaining, setPhaseRemaining] = useState(0);
   const [result, setResult] = useState<SpeakingEvaluation | null>(null);
   const [busy, setBusy] = useState(false);
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [audioDurationSec, setAudioDurationSec] = useState(0);
+
   const recognitionRef = useRef<RecognitionInstance | null>(null);
   const startedAtRef = useRef<number | null>(null);
+  const phaseRef = useRef<Phase>('idle');
+  const speechTimerRef = useRef<number | null>(null);
+  const speechAutoStartRef = useRef(false);
 
   const prompts = useMemo(() => getSpeakingPrompts(part), [part]);
   const prompt = prompts.find((p) => p.id === promptId) ?? prompts[0];
 
   useEffect(() => {
+    phaseRef.current = phase;
+  }, [phase]);
+
+  useEffect(() => {
     setPromptId(getSpeakingPrompts(part)[0]?.id ?? '');
     setResult(null);
+    setPhase('idle');
+    setPhaseRemaining(0);
+    stopRecording();
+    clearAudio();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   }, [part]);
 
   useEffect(() => {
     return () => {
       recognitionRef.current?.stop();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (speechTimerRef.current !== null) window.clearTimeout(speechTimerRef.current);
     };
   }, []);
 
-  function speakPrompt() {
-    if (!prompt || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(prompt.prompt);
-    utterance.rate = 0.95;
-    window.speechSynthesis.speak(utterance);
+  useEffect(() => {
+    if (!('speechSynthesis' in window)) return;
+    const synth = window.speechSynthesis;
+    synth.getVoices();
+    const loadVoices = () => synth.getVoices();
+    synth.addEventListener?.('voiceschanged', loadVoices);
+    return () => synth.removeEventListener?.('voiceschanged', loadVoices);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (audioUrl) URL.revokeObjectURL(audioUrl);
+    };
+  }, [audioUrl]);
+
+  function clearAudio() {
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
+    setAudioUrl(null);
+    setAudioDurationSec(0);
   }
 
   function startRecording() {
+    if (speechTimerRef.current !== null) {
+      window.clearTimeout(speechTimerRef.current);
+      speechTimerRef.current = null;
+    }
+    speechAutoStartRef.current = false;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (audioUrl) clearAudio();
+
     const Recognition = getRecognition();
     if (!Recognition) {
       setNotice('Speech recognition is not supported here. Type your answer below instead.');
@@ -85,7 +123,7 @@ export default function Speaking() {
     recognition.onresult = (event) => {
       let text = '';
       for (let i = 0; i < event.results.length; i += 1) {
-        text += event.results[i][0].transcript;
+        text += `${event.results[i][0].transcript} `;
       }
       setTranscript(text.trim());
     };
@@ -94,7 +132,12 @@ export default function Speaking() {
       setListening(false);
       setNotice('Microphone access failed. You can type your answer instead.');
     };
-    recognition.start();
+    try {
+      recognition.start();
+    } catch {
+      setNotice('Microphone could not start. Check browser permissions or type your answer instead.');
+      return;
+    }
     recognitionRef.current = recognition;
     startedAtRef.current = Date.now();
     setListening(true);
@@ -104,7 +147,58 @@ export default function Speaking() {
   function stopRecording() {
     recognitionRef.current?.stop();
     recognitionRef.current = null;
+    speechAutoStartRef.current = false;
     setListening(false);
+  }
+
+  function speakPrompt(autoStartRecording = false) {
+    if (!prompt) return;
+    if (speechTimerRef.current !== null) window.clearTimeout(speechTimerRef.current);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      if (autoStartRecording) startRecording();
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(prompt.prompt);
+    utterance.lang = 'en-US';
+    utterance.rate = 1;
+
+    speechAutoStartRef.current = autoStartRecording;
+    utterance.onend = () => {
+      const shouldStart = speechAutoStartRef.current;
+      speechAutoStartRef.current = false;
+      if (shouldStart && phaseRef.current === 'speak') startRecording();
+    };
+    utterance.onerror = () => {
+      speechAutoStartRef.current = false;
+      if (autoStartRecording && phaseRef.current === 'speak') startRecording();
+    };
+
+    // Chrome can stutter if speak() follows cancel() in the same tick.
+    speechTimerRef.current = window.setTimeout(() => {
+      const voices = window.speechSynthesis.getVoices();
+      const voice =
+        voices.find((item) => item.lang.toLowerCase() === 'en-us') ??
+        voices.find((item) => item.lang.toLowerCase().startsWith('en'));
+      if (voice) utterance.voice = voice;
+      window.speechSynthesis.resume();
+      window.speechSynthesis.speak(utterance);
+      speechTimerRef.current = null;
+    }, 150);
+  }
+
+  function handleAudioFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    stopRecording();
+    clearAudio();
+    const url = URL.createObjectURL(file);
+    setAudioUrl(url);
+    setTranscript('');
+    setResult(null);
+    setNotice('Audio loaded on this device. Add the transcript below to get feedback.');
+    event.target.value = '';
   }
 
   useEffect(() => {
@@ -118,8 +212,7 @@ export default function Speaking() {
     if (phase === 'prep') {
       setPhase('speak');
       setPhaseRemaining(120);
-      speakPrompt();
-      startRecording();
+      speakPrompt(true);
     } else if (phase === 'speak') {
       setPhase('done');
       stopRecording();
@@ -136,7 +229,8 @@ export default function Speaking() {
       part,
       prompt: prompt.prompt,
       transcript,
-      durationSec: startedAtRef.current ? Math.round((Date.now() - startedAtRef.current) / 1000) : 0,
+      durationSec:
+        audioDurationSec || (startedAtRef.current ? Math.round((Date.now() - startedAtRef.current) / 1000) : 0),
       createdAt: Date.now(),
     };
     try {
@@ -189,20 +283,24 @@ export default function Speaking() {
           </Select>
         </label>
 
+        <p className="rounded-xl bg-cream p-4 text-sm dark:bg-white/10">{prompt.prompt}</p>
+
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={speakPrompt}>
+          <Button variant="secondary" onClick={() => speakPrompt()}>
             <Volume2 className="h-4 w-4" /> Hear examiner
           </Button>
-          {part === 2 && phase === 'idle' && (
+          {part === 2 && phase !== 'prep' && phase !== 'speak' && (
             <Button
               onClick={() => {
+                stopRecording();
+                clearAudio();
                 setPhase('prep');
                 setPhaseRemaining(60);
                 setTranscript('');
                 setResult(null);
               }}
             >
-              <Timer className="h-4 w-4" /> Start cue card (1 min prep + 2 min answer)
+              <Timer className="h-4 w-4" /> {phase === 'done' ? 'Restart cue card' : 'Start cue card (1 min prep + 2 min answer)'}
             </Button>
           )}
           {!listening ? (
@@ -220,7 +318,38 @@ export default function Speaking() {
           </p>
         )}
 
-        <p className="rounded-xl bg-cream p-4 text-sm dark:bg-white/10">{prompt.prompt}</p>
+        <div className="space-y-2">
+          <label className="block text-sm font-medium" htmlFor="audio-upload">
+            <span className="flex items-center gap-2">
+              <Upload className="h-4 w-4" /> Upload your answer (audio, optional)
+            </span>
+            <input
+              id="audio-upload"
+              type="file"
+              accept="audio/*"
+              onChange={handleAudioFile}
+              className="mt-1 block w-full text-xs text-muted file:mr-3 file:rounded-full file:border-0 file:bg-brand-700 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+            />
+          </label>
+          {audioUrl && (
+            <div className="flex items-center gap-2 rounded-xl border border-line p-3 dark:border-white/15">
+              <audio
+                controls
+                src={audioUrl}
+                onLoadedMetadata={(event) => setAudioDurationSec(Math.round(event.currentTarget.duration || 0))}
+                className="min-w-0 flex-1"
+                aria-label="Your uploaded answer"
+              />
+              <Button variant="ghost" size="sm" onClick={clearAudio} aria-label="Remove uploaded audio">
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          )}
+          <p className="text-xs text-muted dark:text-cream/55">
+            Audio stays on your device. Feedback is calculated from your transcript — type or dictate what you
+            said if recognition missed words.
+          </p>
+        </div>
 
         <label className="block text-sm font-medium">
           Transcript (edit if recognition missed words)
@@ -234,13 +363,17 @@ export default function Speaking() {
         </label>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-muted dark:text-cream/55">{transcript.trim().split(/\s+/).filter(Boolean).length} words</p>
+          <p className="text-xs text-muted dark:text-cream/55">
+            {transcript.trim().split(/\s+/).filter(Boolean).length} words
+            {audioDurationSec > 0 && ` · ${formatDuration(audioDurationSec)} audio`}
+          </p>
           <Button onClick={() => void evaluate()} disabled={busy || !transcript.trim()}>
             {busy ? 'Evaluating…' : 'Get feedback'}
           </Button>
         </div>
         <p className="rounded-lg bg-amber-50 p-3 text-xs text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">
-          {appConfig.aiNotice} Pronunciation hints are based on your transcript, not on a paid speech-scoring service.
+          {appConfig.aiNotice} Pronunciation is estimated from your transcript, not from a paid speech-scoring
+          service.
         </p>
         {notice && <p className="text-sm text-amber-700 dark:text-amber-300">{notice}</p>}
       </Card>

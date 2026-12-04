@@ -18,14 +18,6 @@ export interface AiCacheEntry {
   createdAt: number;
 }
 
-export interface LocalChatMessage {
-  id: string;
-  role: 'user' | 'assistant';
-  content: string;
-  questionId?: string;
-  createdAt: number;
-}
-
 class PrepPathDB extends Dexie {
   attempts!: EntityTable<TestAttempt, 'id'>;
   profiles!: EntityTable<Profile, 'userId'>;
@@ -38,7 +30,6 @@ class PrepPathDB extends Dexie {
   aiCache!: EntityTable<AiCacheEntry, 'key'>;
   aiJobs!: EntityTable<AiJob, 'id'>;
   drafts!: EntityTable<ContentDraft, 'id'>;
-  chat!: EntityTable<LocalChatMessage, 'id'>;
 
   constructor() {
     super('preppath');
@@ -56,6 +47,7 @@ class PrepPathDB extends Dexie {
       drafts: 'id,status,exam,section',
       chat: 'id,createdAt',
     });
+    this.version(2).stores({ chat: null });
   }
 }
 

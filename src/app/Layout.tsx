@@ -131,7 +131,6 @@ export function Layout() {
     { to: '/notebook', label: t('nav.notebook') },
     { to: '/writing', label: t('nav.writing') },
     { to: '/speaking', label: t('nav.speaking') },
-    { to: '/tutor', label: t('nav.tutor') },
   ];
 
   return (

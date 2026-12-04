@@ -24,7 +24,7 @@ export async function askAI(request: AIRequest): Promise<AICompletion> {
     text = await mockProvider.complete(request.messages, { json: true });
   }
 
-  await repo.cacheSet(key, text);
+  if (provider === edgeProvider.name) await repo.cacheSet(key, text);
   incrementUsage();
 
   return {
@@ -36,7 +36,7 @@ export async function askAI(request: AIRequest): Promise<AICompletion> {
 }
 
 export function systemPrompt(kind: string) {
-  return `You are ${appConfig.name}'s careful exam tutor. ${appConfig.aiNotice} Respond with valid JSON only. [kind:${kind}]`;
+  return `You are ${appConfig.name}'s careful exam coach. ${appConfig.aiNotice} Respond with valid JSON only. [kind:${kind}]`;
 }
 
 export async function processAiQueue() {

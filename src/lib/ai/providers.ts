@@ -9,14 +9,22 @@ export const edgeProvider: AIProviderAdapter = {
     if (!isSupabaseConfigured || !supabase) {
       throw new Error('Supabase is not configured; using local mock provider.');
     }
-    const response = await fetch(`${envConfig.supabaseUrl}/functions/v1/ai-proxy`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${envConfig.supabaseAnonKey}`,
-      },
-      body: JSON.stringify({ messages, json: Boolean(options?.json) }),
-    });
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 30_000);
+    let response: Response;
+    try {
+      response = await fetch(`${envConfig.supabaseUrl}/functions/v1/ai-proxy`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${envConfig.supabaseAnonKey}`,
+        },
+        body: JSON.stringify({ messages, json: Boolean(options?.json) }),
+        signal: controller.signal,
+      });
+    } finally {
+      window.clearTimeout(timeout);
+    }
     if (!response.ok) throw new Error(`AI proxy returned ${response.status}`);
     const data = (await response.json()) as { text?: string };
     if (!data.text) throw new Error('AI proxy returned no text');
